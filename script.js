@@ -163,7 +163,6 @@ async function loadGitHubDashboard() {
 }
 
 
-loadGitHubDashboard();
 
 
 // Live Discord presence via the public Lanyard service.
@@ -279,5 +278,3 @@ function connectLanyard() {
   lanyardSocket.addEventListener("error", () => lanyardSocket.close());
 }
 
-loadDiscordPresence();
-connectLanyard();
