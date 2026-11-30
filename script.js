@@ -13,10 +13,21 @@
 
 const USER = "drjhn291";
 const REPOS = ["footprint-audit", "offset-watcher", "discord-username-finder", "discord-badge-spoofer"];
+let githubDashboardLoaded = false;
+let discordPresenceStarted = false;
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
 function showView(viewName, updateHistory = true) {
+  if (viewName === "stats" && !githubDashboardLoaded) {
+    githubDashboardLoaded = true;
+    loadGitHubDashboard();
+  }
+  if (viewName === "discord" && !discordPresenceStarted) {
+    discordPresenceStarted = true;
+    loadDiscordPresence();
+    connectLanyard();
+  }
   const views = [...document.querySelectorAll(".view")];
   const target = document.getElementById(viewName);
   if (!target) return;
