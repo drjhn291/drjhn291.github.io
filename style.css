@@ -186,3 +186,64 @@ background-size:380px 320px;animation:star-drift 90s linear infinite}
 @media (prefers-reduced-motion: reduce) {
   body.mobile-device .code-window { animation:none!important; }
 }
+
+
+/* Galaxy A35 / mid-range mobile performance profile */
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1024px) {
+  /* Remove expensive full-screen effects while keeping the visual identity. */
+  body.mobile-device .page-noise { display:none!important; }
+  body.mobile-device .ambient { display:none!important; }
+  body.mobile-device:before { opacity:.45; background-size:76px 76px; }
+  body.mobile-device .starfield {
+    opacity:.38!important; animation:none!important;
+    background-size:520px 440px!important;
+  }
+  body.mobile-device .topbar,
+  body.mobile-device .topbar nav {
+    -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
+  }
+  body.mobile-device .topbar { background:#0b090cf7!important; }
+  body.mobile-device .topbar nav {
+    background:#171113f7!important;
+    box-shadow:0 7px 22px #0009!important;
+  }
+  body.mobile-device .code-window,
+  body.mobile-device .status-pulse,
+  body.mobile-device .discord-presence-card,
+  body.mobile-device .button-primary:after,
+  body.mobile-device .ticker-track,
+  body.mobile-device .cyber-panel:before,
+  body.mobile-device .cyber-panel .skill-card {
+    animation:none!important;
+  }
+  body.mobile-device .code-window {
+    box-shadow:0 12px 30px #0008,0 0 24px #ff303012!important;
+  }
+  body.mobile-device .project-card,
+  body.mobile-device .snapshot-card,
+  body.mobile-device .github-stat-card,
+  body.mobile-device .discord-activity,
+  body.mobile-device .discord-spotify,
+  body.mobile-device .skill-card {
+    will-change:auto!important;
+    transition:border-color .15s ease,background-color .15s ease!important;
+    box-shadow:0 4px 14px #0005!important;
+  }
+  body.mobile-device .tool-logo { filter:none!important; }
+  body.mobile-device .skill-card i { filter:none!important; }
+  body.mobile-device .cyber-panel .skill-card:after { display:none!important; }
+  body.mobile-device .cyber-panel .skill-card:before { opacity:.28; }
+  body.mobile-device .ambient, body.mobile-device .art-orbit { filter:none!important; }
+  body.mobile-device .hero-art { contain:layout paint; }
+  body.mobile-device .view { animation:none!important; }
+  body.mobile-device .project-card:hover,
+  body.mobile-device .snapshot-card:hover,
+  body.mobile-device .skill-card:hover { box-shadow:0 4px 14px #0005!important; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  body.mobile-device .view.active { animation:mobile-view-in .18s ease-out both!important; }
+}
+@keyframes mobile-view-in {
+  from { opacity:.65; transform:translateY(4px); }
+  to { opacity:1; transform:translateY(0); }
+}
