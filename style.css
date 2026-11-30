@@ -325,3 +325,157 @@ background-size:380px 320px;animation:star-drift 90s linear infinite}
   body.mobile-device .palette-foot{gap:9px;font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.explorer-filter,.quick-actions button{transition:none!important}}
+
+
+/* ── Visual polish / premium finish ───────────────────────────── */
+:root{
+  --line:#35272a;
+  --panel:#151112;
+}
+::selection{background:#ff3b3b55;color:#fff}
+html{scrollbar-color:#71303a #09080e;scrollbar-width:thin}
+html::-webkit-scrollbar{width:9px}
+html::-webkit-scrollbar-track{background:#09080e}
+html::-webkit-scrollbar-thumb{background:linear-gradient(#ff5965,#7d1b27);border:2px solid #09080e;border-radius:20px}
+body{
+  background:
+    radial-gradient(ellipse at 50% -18%,#45151d45,transparent 42%),
+    radial-gradient(ellipse at 100% 58%,#32111622,transparent 35%),
+    var(--bg);
+}
+.topbar{
+  border-bottom-color:#ff59651c;
+  box-shadow:0 10px 35px #0003;
+}
+.brand-symbol{
+  text-shadow:0 0 22px #ff3b3b35;
+}
+.nav-link{
+  position:relative;
+  overflow:hidden;
+}
+.nav-link:after{
+  content:"";position:absolute;left:13px;right:13px;bottom:5px;height:1px;
+  background:linear-gradient(90deg,transparent,#ff5965,transparent);
+  transform:scaleX(0);transition:transform .25s ease;
+}
+.nav-link:hover:after,.nav-link.active:after{transform:scaleX(1)}
+.hero h1{
+  text-shadow:0 8px 55px #ff303018;
+}
+.hero-subtitle span{
+  background:linear-gradient(100deg,#ff9aa1,#d84a55 75%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.eyebrow{
+  box-shadow:inset 0 0 22px #ff30300b,0 5px 25px #0003;
+}
+.button-primary{
+  background:linear-gradient(110deg,#a91423 0%,#ed3542 55%,#ff6570 100%);
+  box-shadow:0 8px 26px #ff30302b,inset 0 1px #ffffff30;
+}
+.button-primary:hover{
+  box-shadow:0 12px 35px #ff30304a,inset 0 1px #ffffff45;
+}
+.button-outline,.nav-contact{
+  transition:background .22s,border-color .22s,transform .22s,box-shadow .22s;
+}
+.button-outline:hover,.nav-contact:hover{
+  box-shadow:0 8px 25px #ff303018;
+}
+.ticker{
+  background:linear-gradient(90deg,#120e10,#1b1114 50%,#120e10);
+  border-color:#ff59651b;
+}
+.feature-heading h2,.page-heading h1{
+  text-shadow:0 5px 28px #ff303012;
+}
+.snapshot-card,.panel,.project-card,.skill-card,.github-stat-card{
+  border-color:#38292c;
+  box-shadow:0 12px 35px #0002,inset 0 1px #ffffff06;
+}
+.snapshot-card,.project-card,.skill-card,.github-stat-card{
+  position:relative;
+  isolation:isolate;
+}
+.snapshot-card:before,.project-card:before,.skill-card:before,.github-stat-card:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(ellipse at 0 0,#ff3b3b0d,transparent 62%);
+  opacity:.75;
+}
+.snapshot-card:hover,.project-card:hover,.skill-card:hover,.github-stat-card:hover{
+  border-color:#a93a45;
+  box-shadow:0 17px 42px #0006,0 0 28px #ff303010,inset 0 1px #ffffff0b;
+}
+.snapshot-large{
+  background:linear-gradient(135deg,#291216,#171113 72%);
+}
+.snapshot-icon{filter:drop-shadow(0 0 10px #ff3b3b50)}
+.project-visual{
+  background-color:#160f11;
+  border-bottom:1px solid #ff59651c;
+}
+.project-card .project-info{background:linear-gradient(160deg,#191415,#121012)}
+.project-meta{color:#c6aeb1}
+.project-status{
+  border:1px solid #74303a;
+  background:#2a1116;
+  border-radius:20px;
+  padding:4px 8px;
+}
+.tags span{
+  border-color:#4a2a30;
+  background:#211417;
+  color:#e4c9cc;
+}
+.project-bottom a,.project-details{
+  transition:color .2s,transform .2s;
+}
+.project-bottom a:hover,.project-details:hover{color:#ff858e}
+.explorer-filter{
+  border-color:#42292e;
+  background:#171113;
+}
+.explorer-filter.active{
+  background:linear-gradient(120deg,#45151d,#241014);
+  border-color:#a43b47;
+  box-shadow:inset 0 0 20px #ff303012,0 5px 18px #0004;
+}
+.explorer-search,.terminal-form input,.palette-search input{
+  accent-color:var(--red);
+}
+.lab-card,.lab-intro{
+  box-shadow:0 15px 40px #0003,inset 0 1px #ffffff07;
+}
+.lab-tool-list span{
+  transition:border-color .2s,transform .2s,background .2s;
+}
+.lab-tool-list span:hover{
+  transform:translateY(-2px);
+  border-color:#8d343e;
+  background:#1b1013;
+}
+.quick-actions button{
+  backdrop-filter:blur(12px);
+  box-shadow:0 8px 28px #0009,0 0 18px #ff30300b;
+}
+.overlay-backdrop{
+  background:#050405e8;
+}
+.interactive-window{
+  box-shadow:0 30px 110px #000e,0 0 65px #ff303020;
+}
+.footer{
+  border-top:1px solid #ff59651a;
+}
+@media(max-width:760px){
+  body{background:radial-gradient(ellipse at 50% 0,#35121835,transparent 40%),var(--bg)}
+  .topbar{box-shadow:0 6px 22px #0005}
+  .nav-link:after{display:none}
+  .snapshot-card,.project-card,.skill-card,.github-stat-card{box-shadow:0 7px 20px #0005}
+  .snapshot-card:hover,.project-card:hover,.skill-card:hover,.github-stat-card:hover{transform:none}
+  .lab-tool-list span:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-link:after,.lab-tool-list span{transition:none!important}
+}
