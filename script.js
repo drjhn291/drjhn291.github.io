@@ -1,3 +1,16 @@
+// Detect touch-first/mobile devices and keep the layout in sync with rotation/resizing.
+(() => {
+  const mobileQuery = window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 1024px)");
+  const updateDeviceMode = () => {
+    document.body.classList.toggle("mobile-device", mobileQuery.matches);
+    document.documentElement.dataset.device = mobileQuery.matches ? "mobile" : "desktop";
+  };
+  updateDeviceMode();
+  if (mobileQuery.addEventListener) mobileQuery.addEventListener("change", updateDeviceMode);
+  else mobileQuery.addListener(updateDeviceMode);
+  window.addEventListener("orientationchange", updateDeviceMode, { passive: true });
+})();
+
 const USER = "drjhn291";
 const REPOS = ["footprint-audit", "offset-watcher", "discord-username-finder", "discord-badge-spoofer"];
 
