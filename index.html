@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <div class="boot-screen" id="boot-screen" role="status" aria-live="polite" aria-label="Loading portfolio">
@@ -50,6 +50,7 @@
       <button class="nav-link" data-view="lab">Cyber Lab</button>
       <button class="nav-link" data-view="stats">GitHub</button>
       <button class="nav-link" data-view="discord">Discord</button>
+      <button class="nav-link" data-view="support">Support</button>
     </nav>
     <a class="nav-contact" href="#contact" data-view="contact">Let's connect <span>↗</span></a>
   </header>
@@ -182,6 +183,33 @@
       <article class="discord-presence-card"><div class="discord-user-row"><img id="discord-avatar" class="discord-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Discord avatar"><div class="discord-user-info"><b id="discord-username">drjhn291</b><span id="discord-status"><i class="presence-dot presence-offline"></i> Checking presence</span></div><span class="live-badge"><span class="status-pulse"></span> LIVE</span></div><div class="discord-activity" id="discord-activity"><span class="activity-icon">◌</span><div><b>No activity</b></div></div><div class="discord-spotify" id="discord-spotify" hidden></div></article>
     </section>
 
+    <section class="view section-wrap support-view" id="support" aria-labelledby="support-title" hidden>
+      <div class="page-heading"><span class="section-index">08 — SUPPORT THE WORK</span><h1>Help keep the <span>ideas flowing.</span></h1><p>If you enjoy the projects and experiments, you can support what comes next.</p></div>
+      <div class="support-layout">
+        <article class="support-card">
+          <div class="support-card-glow" aria-hidden="true"></div>
+          <div class="support-topline"><span><i class="support-live-dot"></i> CREATOR SUPPORT</span><span class="support-code">DRJHN291 / 001</span></div>
+          <div class="support-art" aria-hidden="true">
+            <div class="support-orbit support-orbit-one"></div><div class="support-orbit support-orbit-two"></div>
+            <div class="support-coffee"><span class="coffee-steam steam-one"></span><span class="coffee-steam steam-two"></span><span class="coffee-cup">☕</span></div>
+            <span class="support-spark spark-one">✳</span><span class="support-spark spark-two">+</span><span class="support-spark spark-three">✦</span>
+          </div>
+          <div class="support-copy">
+            <span class="support-eyebrow">ONE SMALL BOOST. MORE THINGS BUILT.</span>
+            <h2>Buy me a <span>coffee.</span></h2>
+            <p>Your support helps make room for more development, experiments and new ideas. Every contribution is appreciated — no pressure, just thanks for being here.</p>
+            <a class="button button-primary support-button" href="https://ko-fi.com/drjhn291" target="_blank" rel="noopener noreferrer">Support on Ko-fi <span>↗</span></a>
+            <div class="support-footnote"><span>SECURE EXTERNAL CHECKOUT</span><span>THANK YOU FOR THE SUPPORT <b>♥</b></span></div>
+          </div>
+        </article>
+        <aside class="support-side">
+          <article class="panel support-note"><span class="panel-label">WHY IT MATTERS</span><div class="support-note-icon">↗</div><h3>More time to build.</h3><p>Support can help with the time and resources behind future projects, learning and creative experiments.</p></article>
+          <article class="panel support-note support-thanks"><span class="panel-label">NO EXPECTATIONS</span><div class="support-note-icon">♡</div><h3>Just appreciation.</h3><p>Supporting is completely optional. Exploring the site, sharing a project or giving feedback already means a lot.</p></article>
+        </aside>
+      </div>
+      <div class="support-bottom-line"><span>IDEAS → EXPERIMENTS → BUILDS</span><span>THANKS FOR BEING PART OF IT <b>✳</b></span></div>
+    </section>
+
     <section class="view section-wrap" id="contact" aria-labelledby="contact-title" hidden>
       <div class="contact-panel"><span class="section-index">07 — SAY HELLO</span><h1 id="contact-title">Let's make<br><span>something useful.</span></h1><p>Have a project in mind, want to talk tech, or just curious about what I'm building? Find me on GitHub.</p><a class="button button-primary" href="https://github.com/drjhn291" target="_blank" rel="noreferrer">Find me on GitHub <span>↗</span></a><div class="contact-watermark">d.</div></div>
     </section>
@@ -213,7 +241,7 @@
     </section>
   </div>
 
-  <footer class="footer section-wrap"><a class="brand footer-brand" href="#home" data-view="home"><span class="brand-symbol">d<span>.</span></span><span>drjhn291</span></a><span class="footer-motto">BUILT WITH CURIOSITY.</span><span>© <span id="year"></span> DRJHN291</span></footer>
-  <script src="script.js?v=7"></script>
+  <footer class="footer section-wrap"><a class="brand footer-brand" href="#home" data-view="home"><span class="brand-symbol">d<span>.</span></span><span>drjhn291</span></a><span class="footer-motto">BUILT WITH CURIOSITY.</span><a class="footer-support" href="#support" data-view="support">SUPPORT THE WORK ↗</a><span>© <span id="year"></span> DRJHN291</span></footer>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
