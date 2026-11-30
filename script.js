@@ -1,3 +1,48 @@
+
+// SYSTEM BOOT — short intro, then reveal the portfolio once the page is ready.
+(() => {
+  const screen = document.getElementById("boot-screen");
+  if (!screen) return;
+  document.body.classList.add("is-booting");
+  const lines = [...screen.querySelectorAll("[data-boot-line]")];
+  const bar = document.getElementById("boot-progress-bar");
+  const status = document.getElementById("boot-status");
+  const percent = document.getElementById("boot-percent");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const startedAt = performance.now();
+  let finished = false;
+  const stages = [
+    {at:120,line:0,value:22,label:"INITIALIZING..."},
+    {at:330,line:1,value:48,label:"LOADING MODULES..."},
+    {at:560,line:2,value:76,label:"PREPARING ENVIRONMENT..."},
+    {at:790,line:3,value:100,label:"SYSTEM READY"}
+  ];
+  stages.forEach(stage => setTimeout(() => {
+    if (finished) return;
+    lines[stage.line]?.classList.add("is-visible");
+    if (bar) bar.style.width = stage.value + "%";
+    if (status) status.textContent = stage.label;
+    if (percent) percent.textContent = String(stage.value).padStart(2,"0") + "%";
+  }, reducedMotion ? 0 : stage.at));
+  function reveal() {
+    if (finished) return;
+    finished = true;
+    lines.forEach(line => line.classList.add("is-visible"));
+    if (bar) bar.style.width = "100%";
+    if (status) status.textContent = "SYSTEM READY";
+    if (percent) percent.textContent = "100%";
+    const minDuration = reducedMotion ? 0 : 850;
+    const wait = Math.max(0, minDuration - (performance.now() - startedAt));
+    setTimeout(() => {
+      screen.classList.add("is-leaving");
+      document.body.classList.remove("is-booting");
+      setTimeout(() => screen.remove(), reducedMotion ? 0 : 600);
+    }, wait);
+  }
+  if (document.readyState === "complete") reveal();
+  else window.addEventListener("load", reveal, {once:true});
+  setTimeout(reveal, 4000);
+})();
 // Detect touch-first/mobile devices and keep the layout in sync with rotation/resizing.
 (() => {
   const mobileQuery = window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 1024px)");
