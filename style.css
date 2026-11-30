@@ -247,3 +247,81 @@ background-size:380px 320px;animation:star-drift 90s linear infinite}
   from { opacity:.65; transform:translateY(4px); }
   to { opacity:1; transform:translateY(0); }
 }
+
+
+/* Interactive portfolio features */
+.explorer-controls{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 24px;flex-wrap:wrap}
+.explorer-filters{display:flex;gap:7px;flex-wrap:wrap}
+.explorer-filter{border:1px solid #342126;background:#100d0f;color:#a99b9e;padding:9px 13px;border-radius:9px;font:500 11px 'DM Mono',monospace;cursor:pointer;transition:.2s}
+.explorer-filter:hover,.explorer-filter.active{border-color:#b52d39;color:#fff;background:#291216;box-shadow:0 0 18px #ff303018}
+.explorer-filter span{color:#ff6872;margin-left:4px}
+.explorer-search{display:flex;align-items:center;gap:9px;min-width:210px;border:1px solid #342126;background:#100d0f;border-radius:9px;padding:0 12px;color:#ff626d}
+.explorer-search input{width:100%;background:transparent;border:0;outline:0;color:#fff;padding:11px 0;font:12px 'DM Mono',monospace}
+.project-card[hidden]{display:none!important}
+.project-details{border:0;background:transparent;color:#ff737c;font:11px 'DM Mono',monospace;cursor:pointer;padding:0;margin-right:12px}
+.project-details:hover{color:#fff}
+.lab-intro{display:grid;grid-template-columns:110px 1fr;gap:25px;align-items:center;margin-bottom:18px;padding:32px}
+.lab-orb{width:88px;height:88px;display:grid;place-items:center;border:1px solid #9c303b;border-radius:25px;background:radial-gradient(circle,#51151d,#170c0f 70%);font-size:38px;color:#ff626d;box-shadow:0 0 42px #ff30301c}
+.lab-intro h2{font-size:27px;line-height:1.2;margin:10px 0}.lab-intro h2 em{font-style:normal;color:#ff5965}
+.lab-intro p,.lab-card>p{color:#a99da0;font-size:13px;line-height:1.75;max-width:680px}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lab-card{padding:25px;min-width:0}.lab-card h2{font-size:20px;margin:13px 0 8px}
+.lab-tool-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+.lab-tool-list span{display:flex;flex-direction:column;gap:5px;border:1px solid #352126;background:#100d0f;border-radius:9px;padding:12px;color:#f1e8e9;font:11px 'DM Mono',monospace}
+.lab-tool-list small,.lab-feature small{font:10px 'Space Grotesk',sans-serif;color:#9e9094}
+.lab-feature{display:flex;gap:13px;align-items:flex-start;margin-top:19px}
+.lab-feature-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid #6b2730;border-radius:9px;color:#ff6872;background:#241014}
+.lab-feature b,.lab-feature small{display:block}.lab-feature b{font-size:13px;margin:2px 0 5px}
+.lab-note{margin-top:24px;padding:15px;border:1px solid #42232a;background:#130e10;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lab-note span,.lab-note i{font:9px 'DM Mono',monospace;color:#ff6872}.lab-note b{font-size:12px}.lab-note i{font-style:normal}
+.lab-terminal-promo{background:radial-gradient(ellipse at 90% 10%,#40141c55,transparent 55%),#100d0f}
+.quick-actions{position:fixed;z-index:45;right:22px;bottom:22px;display:flex;gap:8px}
+.quick-actions button{border:1px solid #632a33;background:#160e11;color:#f4e9ea;border-radius:10px;padding:10px 13px;font:11px 'DM Mono',monospace;cursor:pointer;box-shadow:0 7px 25px #0008}
+.quick-actions button:hover{border-color:#ff5965;background:#2a1116}
+.quick-actions button span{color:#ff5965;font-weight:bold}.quick-actions kbd,.palette-search kbd{font:10px 'DM Mono',monospace;color:#c5b8ba;border:1px solid #49363a;border-radius:5px;padding:3px 6px}
+.overlay-backdrop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#050405d9;backdrop-filter:blur(8px)}
+.overlay-backdrop[hidden]{display:none}
+.interactive-window{width:min(680px,100%);max-height:min(80vh,720px);overflow:hidden;border:1px solid #71313a;border-radius:15px;background:#0d0a0c;box-shadow:0 25px 100px #000d,0 0 50px #ff303018}
+.interactive-head{height:48px;display:flex;align-items:center;gap:12px;padding:0 15px;border-bottom:1px solid #342126;background:#151012;color:#cfc3c5;font:11px 'DM Mono',monospace}
+.interactive-head>b{flex:1}.window-controls{display:flex;gap:5px}.window-controls i{width:7px;height:7px;border-radius:50%;background:#ff5965}.window-controls i:nth-child(2){background:#b88a55}.window-controls i:nth-child(3){background:#6e8d70}
+.overlay-close{margin-left:auto;border:0;background:transparent;color:#a99da0;font-size:23px;cursor:pointer}
+.terminal-screen{height:340px;overflow:auto;padding:20px;color:#d9ced0;font:12px/1.8 'DM Mono',monospace}
+.terminal-welcome{color:#9e9295;margin:0 0 18px}.terminal-welcome b,.terminal-screen code{color:#ff6872}
+.terminal-line{margin:0 0 7px;white-space:pre-wrap;overflow-wrap:anywhere}.terminal-line .prompt{color:#ff6872}.terminal-output-line{color:#c8bec0}
+.terminal-form{display:flex;align-items:center;gap:10px;border-top:1px solid #342126;padding:13px 16px;font:11px 'DM Mono',monospace}
+.terminal-form label{white-space:nowrap;color:#ff6872}.terminal-form label span{color:#b5a7aa}
+.terminal-form input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:12px 'DM Mono',monospace}
+.terminal-form button{border:1px solid #77323c;background:#291116;color:#ff737c;border-radius:7px;padding:6px 11px;cursor:pointer}
+.palette-window{width:min(560px,100%);align-self:start;margin-top:min(13vh,120px)}
+.palette-search{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid #342126;color:#ff6872}
+.palette-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:14px 'DM Mono',monospace}
+.palette-caption{padding:13px 16px 7px;color:#8f8285;font:9px 'DM Mono',monospace;letter-spacing:1px}
+.palette-results{padding:5px 8px 10px;max-height:350px;overflow:auto}
+.palette-item{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:12px;border:1px solid transparent;border-radius:8px;background:transparent;color:#e7dcde;cursor:pointer;font:12px 'Space Grotesk',sans-serif}
+.palette-item small{color:#94878a;font:10px 'DM Mono',monospace}.palette-item.active,.palette-item:hover{background:#241115;border-color:#66303a}
+.palette-foot{display:flex;gap:18px;padding:11px 15px;border-top:1px solid #342126;color:#84777a;font:9px 'DM Mono',monospace}
+.project-modal-content{padding:28px}.project-modal-content h2{font-size:27px;margin:10px 0}.project-modal-content p{color:#b3a7aa;font-size:13px;line-height:1.8;margin-bottom:20px}.project-modal-content .tags{margin-bottom:22px}
+@media(max-width:900px){.lab-grid{grid-template-columns:1fr}.lab-intro{grid-template-columns:80px 1fr}.lab-orb{width:70px;height:70px}}
+@media(max-width:760px){
+  body.mobile-device .topbar nav{grid-template-columns:repeat(7,minmax(0,1fr))}
+  body.mobile-device .nav-link{font-size:9px;padding-left:1px;padding-right:1px}
+  body.mobile-device .quick-actions{right:12px;bottom:calc(88px + env(safe-area-inset-bottom))}
+  body.mobile-device .quick-actions button{padding:9px 10px;font-size:10px}
+  body.mobile-device .explorer-controls{align-items:stretch}
+  body.mobile-device .explorer-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  body.mobile-device .explorer-filter{padding:10px 8px}
+  body.mobile-device .explorer-search{width:100%}
+  body.mobile-device .lab-intro{grid-template-columns:1fr;padding:20px;gap:16px}
+  body.mobile-device .lab-intro h2{font-size:22px}
+  body.mobile-device .lab-grid{grid-template-columns:1fr}
+  body.mobile-device .lab-card{padding:19px}
+  body.mobile-device .lab-tool-list{grid-template-columns:1fr 1fr}
+  body.mobile-device .overlay-backdrop{padding:12px}
+  body.mobile-device .terminal-screen{height:min(48vh,340px);padding:14px;font-size:11px}
+  body.mobile-device .terminal-form{gap:7px;padding:11px}
+  body.mobile-device .terminal-form label{font-size:9px}
+  body.mobile-device .terminal-form input{font-size:11px}
+  body.mobile-device .palette-window{margin-top:9vh}
+  body.mobile-device .palette-foot{gap:9px;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.explorer-filter,.quick-actions button{transition:none!important}}
