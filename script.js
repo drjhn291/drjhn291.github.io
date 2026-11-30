@@ -378,6 +378,7 @@ function connectLanyard() {
     {label:"Cybersecurity Lab",detail:"Security workbench",action:()=>showView("lab")},
     {label:"GitHub",detail:"Public activity and stats",action:()=>showView("stats")},
     {label:"Discord",detail:"Live presence",action:()=>showView("discord")},
+    {label:"Support",detail:"Support the projects on Ko-fi",action:()=>showView("support")},
     {label:"Contact",detail:"Get in touch",action:()=>showView("contact")},
     {label:"Open terminal",detail:"Interactive shell",action:openTerminal}
   ];
@@ -403,6 +404,7 @@ function connectLanyard() {
     lab: "Cybersecurity Lab: tools, responsible practice environments and technical research.",
     github: "Opening github.com/drjhn291",
     contact: "Find me on GitHub: github.com/drjhn291",
+    support: "Support the projects on Ko-fi: ko-fi.com/drjhn291",
     date: new Date().toLocaleDateString(),
     clear: ""
   };
@@ -424,6 +426,7 @@ function connectLanyard() {
     if(command==="lab")showView("lab");
     if(command==="about")showView("about");
     if(command==="contact")showView("contact");
+    if(command==="support")showView("support");
   });
   function renderPalette(){
     const query=paletteInput.value.trim().toLowerCase();
