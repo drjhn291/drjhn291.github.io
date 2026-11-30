@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="drjhn291 — projects, tools, and experiments in software and security.">
+  <title>drjhn291 — Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">&lt;/&gt;</span><span>drjhn291</span></a>
+    <nav aria-label="Main navigation">
+      <a class="active" href="#home">Home</a><a href="#projects">Projects</a><a href="#stack">Technologies</a><a href="https://github.com/drjhn291" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+    <a class="github-icon" href="https://github.com/drjhn291" target="_blank" rel="noreferrer" aria-label="GitHub profile">GH</a>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> DEVELOPER · TECH ENTHUSIAST</div>
+        <h1>Hi, I’m <span>drjhn291</span></h1>
+        <p class="intro">Just someone interested in computers, security, and figuring out how things work behind the scenes.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/drjhn291" target="_blank" rel="noreferrer">View my GitHub <b>↗</b></a>
+          <a class="button button-ghost" href="#projects">Explore projects <b>↓</b></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="terminal">
+          <div class="terminal-bar"><i></i><i></i><i></i><span>~/about-me</span></div>
+          <div class="terminal-content">
+            <p><b>$</b> whoami</p><strong>drjhn291</strong>
+            <p><b>$</b> interests --list</p>
+            <ul><li>software development</li><li>cybersecurity</li><li>understanding systems</li><li>building useful tools</li></ul>
+            <p class="terminal-ready"><b>$</b> <span class="cursor"></span></p>
+          </div>
+        </div>
+        <div class="visual-caption">BUILDING · LEARNING · EXPLORING</div>
+      </div>
+    </section>
+
+    <section class="stats section-wrap" aria-label="GitHub statistics">
+      <div class="stat"><span class="stat-symbol">▦</span><div><strong id="repo-count">—</strong><small>Public repositories</small></div></div>
+      <div class="stat"><span class="stat-symbol">✧</span><div><strong id="star-count">—</strong><small>Total stars</small></div></div>
+      <div class="stat"><span class="stat-symbol">⑂</span><div><strong id="fork-count">—</strong><small>Total forks</small></div></div>
+      <div class="stat"><span class="stat-symbol">⌘</span><div><strong id="joined-year">—</strong><small>On GitHub since</small></div></div>
+    </section>
+
+    <section class="projects section-wrap" id="projects">
+      <div class="section-heading"><div><span class="slash">/</span><h2>Selected Projects</h2></div><a href="https://github.com/drjhn291?tab=repositories" target="_blank" rel="noreferrer">All repositories ↗</a></div>
+      <div class="project-grid">
+        <article class="project-card" data-project="footprint-audit">
+          <div class="card-top"><span class="project-icon shield">◈</span><span class="card-type">DESKTOP APP</span></div>
+          <h3>Footprint Audit</h3>
+          <p>A Windows desktop suite for OSINT, digital-footprint reviews, privacy checks, and offline file forensics.</p>
+          <div class="tags"><span>C++20</span><span>DirectX 11</span><span>OSINT</span></div>
+          <div class="card-bottom"><a href="https://github.com/drjhn291/footprint-audit" target="_blank" rel="noreferrer">View repository <b>↗</b></a><span class="stars" data-stars="footprint-audit">☆ —</span></div>
+        </article>
+        <article class="project-card" data-project="offset-watcher">
+          <div class="card-top"><span class="project-icon radar">◎</span><span class="card-type">AUTOMATION</span></div>
+          <h3>Offset Watcher</h3>
+          <p>An automated tracker that checks public offset sources and sends detected updates to Discord channels.</p>
+          <div class="tags"><span>Python</span><span>GitHub Actions</span><span>Discord Webhooks</span></div>
+          <div class="card-bottom"><a href="https://github.com/drjhn291/offset-watcher" target="_blank" rel="noreferrer">View repository <b>↗</b></a><span class="stars" data-stars="offset-watcher">☆ —</span></div>
+        </article>
+        <article class="project-card" data-project="discord-username-finder">
+          <div class="card-top"><span class="project-icon user">⌕</span><span class="card-type">CLI TOOL</span></div>
+          <h3>Discord Username Finder</h3>
+          <p>A Python command-line experiment for checking short username availability, with result handling and Discord notifications.</p>
+          <div class="tags"><span>Python</span><span>API</span><span>CLI</span></div>
+          <div class="card-bottom"><a href="https://github.com/drjhn291/discord-username-finder" target="_blank" rel="noreferrer">View repository <b>↗</b></a><span class="stars" data-stars="discord-username-finder">☆ —</span></div>
+        </article>
+        <article class="project-card" data-project="discord-badge-spoofer">
+          <div class="card-top"><span class="project-icon game">⌘</span><span class="card-type">EXPERIMENT</span></div>
+          <h3>Discord Badge Spoofer</h3>
+          <p>A Python experiment exploring how Discord's client activity telemetry relates to displayed playtime and game statistics.</p>
+          <div class="tags"><span>Python</span><span>Research</span><span>Discord</span></div>
+          <div class="card-bottom"><a href="https://github.com/drjhn291/discord-badge-spoofer" target="_blank" rel="noreferrer">View repository <b>↗</b></a><span class="stars" data-stars="discord-badge-spoofer">☆ —</span></div>
+        </article>
+      </div>
+      <p class="project-note">Project descriptions are summaries of the repository documentation. Check each repository for setup instructions, current status, and usage details.</p>
+    </section>
+
+    <section class="lower section-wrap" id="stack">
+      <div class="stack-panel">
+        <div class="mini-heading"><span class="slash">/</span><h2>Technologies & Interests</h2></div>
+        <div class="tech-list">
+          <span>Python</span><span>C / C++</span><span>C#</span><span>JavaScript</span><span>HTML & CSS</span><span>Git</span><span>Windows</span><span>Linux</span><span>OSINT</span><span>Networking</span>
+        </div>
+      </div>
+      <div class="connect-panel">
+        <div class="mini-heading"><span class="slash">/</span><h2>Find me online</h2></div>
+        <a class="connect-link" href="https://github.com/drjhn291" target="_blank" rel="noreferrer"><span>GH</span> GitHub <b>↗</b></a>
+        <p class="connect-note">For projects, updates, and source code, visit my GitHub profile.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer section-wrap"><a class="brand small-brand" href="#home"><span class="brand-mark">&lt;/&gt;</span><span>drjhn291</span></a><span>Build. Learn. Improve.</span><span>© <span id="year"></span> drjhn291</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
