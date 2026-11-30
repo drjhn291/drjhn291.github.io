@@ -100,7 +100,7 @@ async function loadGitHubDashboard() {
     const total = sorted.reduce((sum, item) => sum + item[1], 0) || 1;
     setHTML("language-bars", sorted.length ? sorted.map(([name, count]) => {
       const percent = Math.round(count / total * 100);
-      return `<div class="language-row"><div class="language-label"><span>${name}</span><span>${percent}%</span></div><div class="language-track"><div class="language-fill" style="width:${Math.max(2, percent)}%"></div></div></div>`;
+      return `<div class="language-row"><div class="language-label"><span>${name.replace(/[&<>"\']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "\\"":"&quot;", "\\'":"&#39;" }[char]))}</span><span>${percent}%</span></div><div class="language-track"><div class="language-fill" style="width:${Math.max(2, percent)}%"></div></div></div>`;
     }).join("") : '<p class="muted">No public language data available yet.</p>');
   }).catch(error => {
     console.info("GitHub repositories unavailable:", error.message);
