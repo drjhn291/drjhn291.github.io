@@ -479,3 +479,55 @@ body{
 @media(prefers-reduced-motion:reduce){
   .nav-link:after,.lab-tool-list span{transition:none!important}
 }
+
+
+/* ── SYSTEM BOOT preloader ─────────────────────────────────────── */
+.boot-screen{
+  position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 48%,#240d12 0%,#10090c 42%,#070608 100%);
+  opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease;
+}
+.boot-screen.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.boot-grid{
+  position:absolute;inset:0;opacity:.22;
+  background-image:linear-gradient(#ff59650c 1px,transparent 1px),linear-gradient(90deg,#ff59650c 1px,transparent 1px);
+  background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 5%,transparent 78%);
+}
+.boot-scanline{
+  position:absolute;left:0;right:0;top:-20%;height:22%;
+  background:linear-gradient(transparent,#ff3b3b0a,transparent);
+  animation:boot-scan 3.2s ease-in-out infinite;
+}
+@keyframes boot-scan{0%{transform:translateY(0)}100%{transform:translateY(560%)}}
+.boot-content{position:relative;width:min(470px,calc(100% - 42px));z-index:1}
+.boot-brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;letter-spacing:-.3px;margin-bottom:54px}
+.boot-brand .brand-symbol{font-size:30px}
+.boot-kicker{display:flex;align-items:center;gap:9px;color:#a98d91;font:9px var(--mono);letter-spacing:1.35px;margin-bottom:13px}
+.boot-kicker i{width:6px;height:6px;border-radius:50%;background:#ff4c58;box-shadow:0 0 12px #ff3b3b;animation:boot-pulse 1.1s ease-in-out infinite}
+@keyframes boot-pulse{50%{opacity:.35;box-shadow:0 0 2px #ff3b3b}}
+.boot-title{font:700 clamp(38px,9vw,58px)/1 var(--sans);letter-spacing:-2.8px;color:#f8eeee;margin-bottom:24px}
+.boot-title span{color:#ff5965}
+.boot-title b{color:#ff5965;font:400 .8em var(--mono);animation:blink 1s steps(2) infinite}
+.boot-terminal{border:1px solid #61252e;border-radius:12px;background:linear-gradient(145deg,#171013ed,#0e0b0eF2);box-shadow:0 25px 80px #0009,0 0 55px #ff303018;overflow:hidden}
+.boot-terminal-head{height:39px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #ffffff0d;color:#8f777b;font:8px var(--mono);letter-spacing:1px}
+.boot-log{padding:18px 17px 14px;min-height:145px}
+.boot-log p{margin:0 0 12px;color:#9d8e91;font:10px/1.5 var(--mono);letter-spacing:.25px;opacity:0;transform:translateX(-7px);transition:opacity .24s ease,transform .24s ease}
+.boot-log p.is-visible{opacity:1;transform:none}
+.boot-log p b{color:#ff6670;font-weight:500;margin-right:8px}
+.boot-progress{height:3px;background:#332126;margin:0 17px;overflow:hidden;border-radius:8px}
+.boot-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#9d1524,#ff626c);box-shadow:0 0 12px #ff3b3b;transition:width .25s ease}
+.boot-progress-meta{display:flex;justify-content:space-between;padding:10px 17px 14px;color:#8c777b;font:8px var(--mono);letter-spacing:1px}
+.boot-progress-meta span:last-child{color:#ff7780}
+.boot-footer{display:flex;justify-content:space-between;margin-top:18px;color:#78696d;font:8px var(--mono);letter-spacing:1px}
+.boot-footer b{color:#caaeb2;font-weight:500}
+body.is-booting{overflow:hidden}
+@media(max-width:760px){
+  .boot-content{width:calc(100% - 44px)}
+  .boot-brand{margin-bottom:42px}
+  .boot-log{min-height:139px;padding:17px 13px 12px}
+  .boot-log p{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .boot-screen,.boot-log p,.boot-progress span{transition:none!important}
+  .boot-scanline,.boot-kicker i,.boot-title b{animation:none!important}
+}
