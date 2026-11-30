@@ -3,149 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080910">
-  <meta name="description" content="drjhn291 — developer portfolio, projects, skills and experiments.">
-  <title>drjhn291 — Portfolio</title>
+  <meta name="theme-color" content="#09080e">
+  <meta name="description" content="drjhn291 — developer, technology enthusiast and builder of digital tools.">
+  <meta property="og:title" content="drjhn291 — Developer Portfolio">
+  <meta property="og:description" content="Selected projects, technologies and experiments.">
+  <meta property="og:type" content="website">
+  <title>drjhn291 — Developer Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="page-noise" aria-hidden="true"></div>
+  <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
   <header class="topbar">
-    <a class="brand" href="#home" data-view="home"><span class="brand-mark">&lt;/&gt;</span><span>drjhn291</span></a>
+    <a class="brand" href="#home" data-view="home" aria-label="drjhn291 home"><span class="brand-symbol">d<span>.</span></span><span>drjhn291</span></a>
     <nav aria-label="Main navigation">
       <button class="nav-link active" data-view="home">Home</button>
       <button class="nav-link" data-view="about">About</button>
       <button class="nav-link" data-view="projects">Projects</button>
-      <button class="nav-link" data-view="skills">Skills</button>
-      <button class="nav-link" data-view="stats">Stats</button>
+      <button class="nav-link" data-view="skills">Stack</button>
+      <button class="nav-link" data-view="stats">GitHub</button>
       <button class="nav-link" data-view="discord">Discord</button>
-      <button class="nav-link" data-view="contact">Contact</button>
     </nav>
-    <a class="github-icon" href="https://github.com/drjhn291" target="_blank" rel="noreferrer" aria-label="GitHub profile">GH</a>
+    <a class="nav-contact" href="#contact" data-view="contact">Let's connect <span>↗</span></a>
   </header>
 
   <main class="app-shell">
     <section class="view active" id="home" aria-labelledby="home-title">
       <div class="hero section-wrap">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="pulse"></span> DEVELOPER · TECH ENTHUSIAST</div>
-          <h1 id="home-title">Hi, I’m <span>drjhn291</span></h1>
-          <p class="intro">Just someone interested in computers, security, and figuring out how things work behind the scenes.</p>
+          <div class="eyebrow"><span class="status-pulse"></span> INDEPENDENT DEVELOPER <span class="eyebrow-divider">/</span> ALWAYS BUILDING</div>
+          <p class="hero-kicker">HELLO, WORLD. I'M</p>
+          <h1 id="home-title">drjhn<span class="accent">291</span><span class="hero-period">.</span></h1>
+          <h2 class="hero-subtitle">Curious by nature.<br><span>Builder by choice.</span></h2>
+          <p class="hero-description">I explore technology, write code and build tools that turn ideas into something real. Interested in software, cybersecurity and the systems behind the screen.</p>
           <div class="hero-actions">
-            <button class="button button-primary" data-view="projects">Explore projects <b>↗</b></button>
-            <button class="button button-ghost" data-view="about">More about me <b>↓</b></button>
+            <button class="button button-primary" data-view="projects">Explore my work <span>↗</span></button>
+            <a class="button button-outline" href="https://github.com/drjhn291" target="_blank" rel="noreferrer">GitHub profile <span>↗</span></a>
           </div>
-          <div class="availability"><span class="pulse"></span> Always learning something new</div>
+          <div class="hero-meta"><span><i class="tiny-dot"></i> Open to learning & collaboration</span><span class="meta-location">BASED ONLINE · BUILDING EVERYWHERE</span></div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-          <div class="terminal">
-            <div class="terminal-bar"><i></i><i></i><i></i><span>~/about-me</span></div>
-            <div class="terminal-content">
-              <p><b>$</b> whoami</p><strong>drjhn291</strong>
-              <p><b>$</b> interests --list</p>
-              <ul><li>software development</li><li>cybersecurity</li><li>understanding systems</li><li>building useful tools</li></ul>
-              <p class="terminal-ready"><b>$</b> <span class="cursor"></span></p>
+        <div class="hero-art" aria-label="Decorative developer terminal">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="floating-chip chip-top">SYS.INIT <b>✓</b></div>
+          <div class="code-window">
+            <div class="window-head"><div class="window-controls"><i></i><i></i><i></i></div><span>profile.config</span><span class="window-lock">● SECURE</span></div>
+            <div class="code-body">
+              <div class="code-line"><span class="line-no">01</span><span class="code-purple">const</span> developer = {</div>
+              <div class="code-line indent"><span class="code-key">name</span>: <span class="code-green">"drjhn291"</span>,</div>
+              <div class="code-line indent"><span class="code-key">focus</span>: [</div>
+              <div class="code-line indent2"><span class="code-green">"software"</span>,</div>
+              <div class="code-line indent2"><span class="code-green">"cybersecurity"</span>,</div>
+              <div class="code-line indent2"><span class="code-green">"building tools"</span></div>
+              <div class="code-line indent">],</div>
+              <div class="code-line indent"><span class="code-key">mindset</span>: <span class="code-green">"keep learning"</span></div>
+              <div class="code-line">};</div>
+              <div class="code-line code-run"><span class="line-no">09</span><span class="code-purple">while</span> (alive) <span class="code-yellow">build</span>();<span class="typing-cursor"></span></div>
             </div>
+            <div class="window-foot"><span><i class="tiny-dot"></i> ALL SYSTEMS CURIOUS</span><span>UTF-8</span></div>
           </div>
-          <div class="visual-caption">BUILDING · LEARNING · EXPLORING</div>
+          <div class="floating-chip chip-bottom"><span>⌘</span> IDEAS → CODE → IMPACT</div>
+          <div class="art-cross cross-a">+</div><div class="art-cross cross-b">+</div>
         </div>
       </div>
-      <div class="stats section-wrap" aria-label="GitHub statistics">
-        <div class="stat"><span class="stat-symbol">▦</span><div><strong id="repo-count">—</strong><small>Public repositories</small></div></div>
-        <div class="stat"><span class="stat-symbol">✧</span><div><strong id="star-count">—</strong><small>Total stars</small></div></div>
-        <div class="stat"><span class="stat-symbol">⑂</span><div><strong id="fork-count">—</strong><small>Total forks</small></div></div>
-        <div class="stat"><span class="stat-symbol">⌘</span><div><strong id="joined-year">—</strong><small>On GitHub since</small></div></div>
-      </div>
-      <div class="home-bottom section-wrap">
-        <div><span class="slash">/</span><h2>What I’m into</h2><p>Writing code, exploring how software works, and turning ideas into small tools and projects.</p></div>
-        <button class="text-link" data-view="skills">Explore my toolkit <b>→</b></button>
+      <div class="ticker" aria-label="Areas of interest"><div class="ticker-track"><span>SOFTWARE DEVELOPMENT</span><i>✳</i><span>CYBERSECURITY</span><i>✳</i><span>OSINT</span><i>✳</i><span>SYSTEMS & NETWORKS</span><i>✳</i><span>AUTOMATION</span><i>✳</i><span>SOFTWARE DEVELOPMENT</span><i>✳</i><span>CYBERSECURITY</span><i>✳</i><span>OSINT</span><i>✳</i><span>SYSTEMS & NETWORKS</span><i>✳</i><span>AUTOMATION</span><i>✳</i></div></div>
+      <div class="section-wrap home-feature">
+        <div class="feature-heading"><div><span class="section-index">01 — SNAPSHOT</span><h2>A little bit <span>about what I do.</span></h2></div><button class="text-link" data-view="about">Get to know me <b>↗</b></button></div>
+        <div class="snapshot-grid">
+          <article class="snapshot-card snapshot-large"><span class="snapshot-icon">⌘</span><span class="snapshot-label">01 / APPROACH</span><h3>Learn by<br><em>building.</em></h3><p>Hands-on experiments, solving problems and understanding how things work under the hood.</p></article>
+          <article class="snapshot-card"><span class="snapshot-icon">◈</span><span class="snapshot-label">02 / INTEREST</span><h3>Curious about<br>the unseen.</h3><p>Security, systems, networks and the details most people overlook.</p></article>
+          <article class="snapshot-card"><span class="snapshot-icon">↗</span><span class="snapshot-label">03 / MINDSET</span><h3>Always in<br>progress.</h3><p>Every project is a chance to learn something new and improve the next one.</p></article>
+        </div>
+        <div class="home-github-strip"><div><span class="section-index">THE CODE IS OUT THERE</span><h3>Explore the work on GitHub.</h3></div><div class="strip-stats"><div><b id="repo-count">—</b><span>REPOSITORIES</span></div><div><b id="star-count">—</b><span>STARS</span></div><div><b id="fork-count">—</b><span>FORKS</span></div></div><a class="round-link" href="https://github.com/drjhn291" target="_blank" rel="noreferrer" aria-label="Open GitHub">↗</a></div>
       </div>
     </section>
 
     <section class="view section-wrap" id="about" aria-labelledby="about-title" hidden>
-      <div class="page-heading"><span class="eyebrow"><span class="pulse"></span> A LITTLE INTRODUCTION</span><h1 id="about-title">About <span>me.</span></h1><p>A curious mind with an interest in technology and how things work.</p></div>
-      <div class="about-grid">
-        <article class="content-card about-main"><span class="card-kicker">01 / INTRODUCTION</span><h2>Curiosity drives everything.</h2><p>I’m interested in computers, software development, and cybersecurity. I enjoy experimenting with different technologies, learning by building, and understanding what happens behind the scenes.</p><p>This portfolio is a place to share some of the things I’ve been working on and the tools I’m exploring along the way.</p></article>
-        <article class="content-card focus-card"><span class="card-kicker">02 / CURRENT INTERESTS</span><ul class="focus-list"><li><span>⌘</span><div><b>Software development</b><small>Building tools and useful applications.</small></div></li><li><span>◈</span><div><b>Cybersecurity</b><small>Learning about security and digital privacy.</small></div></li><li><span>⌁</span><div><b>Systems & networks</b><small>Understanding operating systems and how they connect.</small></div></li><li><span>↗</span><div><b>Learning by doing</b><small>Testing ideas through personal projects.</small></div></li></ul></article>
+      <div class="page-heading"><span class="section-index">02 — THE PERSON BEHIND THE CODE</span><h1 id="about-title">Driven by <span>curiosity.</span></h1><p>I like taking things apart, figuring out how they work, and creating something of my own.</p></div>
+      <div class="about-layout">
+        <article class="panel about-story"><span class="panel-label">A SHORT INTRODUCTION</span><h2>Technology is more interesting when you understand what's happening underneath.</h2><p>I'm interested in computers, software development and cybersecurity. I enjoy experimenting with different technologies, learning through practical projects and exploring the details behind the tools I use.</p><p>This site brings together some of my work, interests and ongoing experiments. It's a snapshot of what I'm learning and building.</p><div class="signature-line"><span class="brand-symbol">d<span>.</span></span><span>BUILD. LEARN. IMPROVE.</span></div></article>
+        <div class="about-side"><article class="panel"><span class="panel-label">WHAT KEEPS ME CURIOUS</span><div class="interest-row"><span>01</span><div><b>Software & development</b><small>Turning ideas into working tools.</small></div><i>↗</i></div><div class="interest-row"><span>02</span><div><b>Cybersecurity</b><small>Understanding security and digital privacy.</small></div><i>↗</i></div><div class="interest-row"><span>03</span><div><b>Systems & networks</b><small>Exploring operating systems and infrastructure.</small></div><i>↗</i></div><div class="interest-row"><span>04</span><div><b>Creative problem-solving</b><small>Experimenting, testing and iterating.</small></div><i>↗</i></div></article><div class="about-quote">“The best way to learn is to make something, break something, and understand why.”</div></div>
       </div>
     </section>
 
     <section class="view section-wrap" id="projects" aria-labelledby="projects-title" hidden>
-      <div class="page-heading"><span class="eyebrow"><span class="pulse"></span> THINGS I’VE BUILT</span><h1 id="projects-title">Selected <span>projects.</span></h1><p>A few experiments, tools, and projects from my GitHub.</p></div>
+      <div class="page-heading"><span class="section-index">03 — SELECTED WORK</span><h1 id="projects-title">Ideas turned <span>into projects.</span></h1><p>A collection of tools, experiments and things I've been building.</p></div>
+      <div class="project-toolbar"><span>FEATURED PROJECTS <b>04</b></span><span class="project-toolbar-right">SOURCE CODE ON GITHUB <i>↗</i></span></div>
       <div class="project-grid">
-        <article class="project-card"><div class="card-top"><span class="project-icon">◈</span><span class="card-type">DESKTOP APP</span></div><h3>Footprint Audit</h3><p>A Windows desktop suite for OSINT, digital-footprint reviews, privacy checks, and offline file forensics.</p><div class="tags"><span>C++20</span><span>DirectX 11</span><span>OSINT</span></div><div class="card-bottom"><a href="https://github.com/drjhn291/footprint-audit" target="_blank" rel="noreferrer">View repository <b>↗</b></a><span class="stars" data-stars="footprint-audit">☆ —</span></div></article>
-        <article class="project-card"><div class="card-top"><span class="project-icon">◎</span><span class="card-type">AUTOMATION</span></div><h3>Offset Watcher</h3><p>An automated tracker that checks public offset sources and sends detected updates to Discord channels.</p><div class="tags"><span>JavaScript</span><span>Node.js</span><span>Discord</span></div><div class="card-bottom"><a href="https://github.com/drjhn291/offset-watcher" target="_blank" rel="noreferrer">View repository <b>↗</b></a><span class="stars" data-stars="offset-watcher">☆ —</span></div></article>
-        <article class="project-card"><div class="card-top"><span class="project-icon">⌕</span><span class="card-type">CLI TOOL</span></div><h3>Discord Username Finder</h3><p>A Python command-line experiment for checking short username availability, with result handling and Discord notifications.</p><div class="tags"><span>Python</span><span>API</span><span>CLI</span></div><div class="card-bottom"><a href="https://github.com/drjhn291/discord-username-finder" target="_blank" rel="noreferrer">View repository <b>↗</b></a><span class="stars" data-stars="discord-username-finder">☆ —</span></div></article>
-        <article class="project-card"><div class="card-top"><span class="project-icon">⌘</span><span class="card-type">EXPERIMENT</span></div><h3>Discord Badge Spoofer</h3><p>A Python experiment exploring how Discord's client activity telemetry relates to displayed playtime and game statistics.</p><div class="tags"><span>Python</span><span>Research</span><span>Discord</span></div><div class="card-bottom"><a href="https://github.com/drjhn291/discord-badge-spoofer" target="_blank" rel="noreferrer">View repository <b>↗</b></a><span class="stars" data-stars="discord-badge-spoofer">☆ —</span></div></article>
+        <article class="project-card project-featured"><div class="project-visual visual-a"><span class="visual-orbit"></span><span class="visual-glyph">⌕</span><span class="visual-caption">DIGITAL FOOTPRINT / ANALYSIS</span></div><div class="project-info"><div class="project-meta"><span>01 / DESKTOP APPLICATION</span><span class="project-status">FEATURED</span></div><h2>Footprint Audit</h2><p>A Windows desktop suite for OSINT, digital-footprint reviews, privacy checks and offline file forensics.</p><div class="tags"><span>C++20</span><span>DirectX 11</span><span>OSINT</span></div><div class="project-bottom"><a href="https://github.com/drjhn291/footprint-audit" target="_blank" rel="noreferrer">Explore project <b>↗</b></a><span class="stars" data-stars="footprint-audit">☆ —</span></div></div></article>
+        <article class="project-card"><div class="project-visual visual-b"><span class="visual-glyph">◎</span><span class="visual-caption">AUTOMATION / DISCORD</span></div><div class="project-info"><div class="project-meta"><span>02 / AUTOMATION</span><span>NODE.JS</span></div><h2>Offset Watcher</h2><p>An automated tracker that checks public offset sources and sends detected updates to Discord channels.</p><div class="tags"><span>JavaScript</span><span>Node.js</span><span>Discord</span></div><div class="project-bottom"><a href="https://github.com/drjhn291/offset-watcher" target="_blank" rel="noreferrer">Explore project <b>↗</b></a><span class="stars" data-stars="offset-watcher">☆ —</span></div></div></article>
+        <article class="project-card"><div class="project-visual visual-c"><span class="visual-glyph">⌘</span><span class="visual-caption">IDENTITY / DISCOVERY</span></div><div class="project-info"><div class="project-meta"><span>03 / CLI TOOL</span><span>PYTHON</span></div><h2>Discord Username Finder</h2><p>A Python command-line experiment for checking short username availability, with result handling and Discord notifications.</p><div class="tags"><span>Python</span><span>API</span><span>CLI</span></div><div class="project-bottom"><a href="https://github.com/drjhn291/discord-username-finder" target="_blank" rel="noreferrer">Explore project <b>↗</b></a><span class="stars" data-stars="discord-username-finder">☆ —</span></div></div></article>
+        <article class="project-card"><div class="project-visual visual-d"><span class="visual-glyph">▧</span><span class="visual-caption">CLIENT / EXPERIMENT</span></div><div class="project-info"><div class="project-meta"><span>04 / EXPERIMENT</span><span>PYTHON</span></div><h2>Discord Badge Spoofer</h2><p>A Python experiment exploring how Discord client activity telemetry relates to displayed playtime and game statistics.</p><div class="tags"><span>Python</span><span>Research</span><span>Discord</span></div><div class="project-bottom"><a href="https://github.com/drjhn291/discord-badge-spoofer" target="_blank" rel="noreferrer">Explore project <b>↗</b></a><span class="stars" data-stars="discord-badge-spoofer">☆ —</span></div></div></article>
       </div>
-      <p class="project-note">Project descriptions are summaries. Visit each repository for source code and more details.</p>
+      <div class="projects-end"><span>MORE EXPERIMENTS & REPOSITORIES</span><a href="https://github.com/drjhn291?tab=repositories" target="_blank" rel="noreferrer">Browse all repositories ↗</a></div>
     </section>
 
     <section class="view section-wrap" id="skills" aria-labelledby="skills-title" hidden>
-      <div class="page-heading"><span class="eyebrow"><span class="pulse"></span> MY TOOLKIT</span><h1 id="skills-title">Skills & <span>technologies.</span></h1><p>Tools and technologies I’ve been exploring and using in my projects.</p></div>
-      <div class="skills-grid">
-        <article class="skill-card"><i class="devicon-python-plain colored"></i><b>Python</b><small>Programming</small></article>
-        <article class="skill-card"><i class="devicon-cplusplus-plain colored"></i><b>C++</b><small>Programming</small></article>
-        <article class="skill-card"><i class="devicon-csharp-plain colored"></i><b>C#</b><small>Programming</small></article>
-        <article class="skill-card"><i class="devicon-javascript-plain colored"></i><b>JavaScript</b><small>Web & scripting</small></article>
-        <article class="skill-card"><i class="devicon-html5-plain colored"></i><b>HTML5</b><small>Web structure</small></article>
-        <article class="skill-card"><i class="devicon-css3-plain colored"></i><b>CSS3</b><small>Web design</small></article>
-        <article class="skill-card"><i class="devicon-nodejs-plain colored"></i><b>Node.js</b><small>Runtime</small></article>
-        <article class="skill-card"><i class="devicon-git-plain colored"></i><b>Git</b><small>Version control</small></article>
-        <article class="skill-card"><i class="devicon-github-original"></i><b>GitHub</b><small>Code hosting</small></article>
-        <article class="skill-card"><i class="devicon-linux-plain"></i><b>Linux</b><small>Operating systems</small></article>
-        <article class="skill-card"><i class="devicon-windows8-original colored"></i><b>Windows</b><small>Operating systems</small></article>
-        <article class="skill-card"><i class="devicon-visualstudio-plain colored"></i><b>Visual Studio</b><small>Development tools</small></article>
+      <div class="page-heading"><span class="section-index">04 — TOOLS OF THE TRADE</span><h1>A growing <span>toolkit.</span></h1><p>Languages, platforms and tools I've been exploring through hands-on work.</p></div>
+      <div class="stack-layout">
+        <article class="panel stack-panel"><div class="panel-heading"><span class="panel-label">LANGUAGES & WEB</span><span class="panel-count">01 — 06</span></div><div class="skills-grid">
+          <div class="skill-card"><i class="devicon-python-plain colored"></i><b>Python</b><small>Programming</small></div><div class="skill-card"><i class="devicon-cplusplus-plain colored"></i><b>C++</b><small>Programming</small></div><div class="skill-card"><i class="devicon-csharp-plain colored"></i><b>C#</b><small>Programming</small></div><div class="skill-card"><i class="devicon-javascript-plain colored"></i><b>JavaScript</b><small>Scripting</small></div><div class="skill-card"><i class="devicon-html5-plain colored"></i><b>HTML5</b><small>Web structure</small></div><div class="skill-card"><i class="devicon-css3-plain colored"></i><b>CSS3</b><small>Web design</small></div>
+        </div></article>
+        <article class="panel stack-panel"><div class="panel-heading"><span class="panel-label">PLATFORMS & TOOLS</span><span class="panel-count">02 — 06</span></div><div class="skills-grid">
+          <div class="skill-card"><i class="devicon-nodejs-plain colored"></i><b>Node.js</b><small>Runtime</small></div><div class="skill-card"><i class="devicon-git-plain colored"></i><b>Git</b><small>Version control</small></div><div class="skill-card"><i class="devicon-github-original"></i><b>GitHub</b><small>Code hosting</small></div><div class="skill-card"><i class="devicon-linux-plain"></i><b>Linux</b><small>Operating system</small></div><div class="skill-card"><i class="devicon-windows8-original colored"></i><b>Windows</b><small>Operating system</small></div><div class="skill-card"><i class="devicon-visualstudio-plain colored"></i><b>Visual Studio</b><small>IDE</small></div>
+        </div></article>
       </div>
-      <div class="interest-strip"><span>ALSO INTERESTED IN</span><b>Cybersecurity</b><b>OSINT</b><b>Networking</b><b>Automation</b><b>Digital privacy</b></div>
+      <div class="interest-strip"><span>ALSO EXPLORING</span><b>Cybersecurity</b><b>OSINT</b><b>Networking</b><b>Automation</b><b>Digital privacy</b></div>
     </section>
 
     <section class="view section-wrap" id="stats" aria-labelledby="stats-title" hidden>
-      <div class="page-heading"><span class="eyebrow"><span class="pulse"></span> LIVE FROM GITHUB</span><h1 id="stats-title">GitHub <span>stats.</span></h1><p>Public profile data, repository activity, and language breakdown.</p></div>
-      <div class="github-profile-card">
-        <img src="https://github.com/drjhn291.png" alt="GitHub avatar" class="github-avatar">
-        <div class="github-profile-info"><b>drjhn291</b><span> github.com/drjhn291</span><small id="github-bio">Loading profile…</small></div>
-        <a class="button button-ghost" href="https://github.com/drjhn291" target="_blank" rel="noreferrer">Open GitHub ↗</a>
-      </div>
-      <div class="github-stat-grid">
-        <article class="github-stat-card"><span>PUBLIC REPOSITORIES</span><strong id="g-repos">—</strong></article>
-        <article class="github-stat-card"><span>FOLLOWERS</span><strong id="g-followers">—</strong></article>
-        <article class="github-stat-card"><span>FOLLOWING</span><strong id="g-following">—</strong></article>
-        <article class="github-stat-card"><span>STARS EARNED</span><strong id="g-stars">—</strong></article>
-        <article class="github-stat-card"><span>TOTAL FORKS</span><strong id="g-forks">—</strong><small>Across public repositories</small></article>
-        <article class="github-stat-card"><span>GITHUB SINCE</span><strong id="g-since">—</strong></article>
-      </div>
-      <div class="github-detail-grid">
-        <article class="content-card"><div class="card-kicker">01 / LANGUAGE BREAKDOWN</div><h2 class="stats-subtitle">Most used languages</h2><div id="language-bars" class="language-bars"></div></article>
-        <article class="content-card"><div class="card-kicker">02 / RECENT ACTIVITY</div><h2 class="stats-subtitle">Latest public events</h2><div id="github-activity" class="github-activity"></div></article>
-      </div>
+      <div class="page-heading"><span class="section-index">05 — THE NUMBERS</span><h1>Activity on <span>GitHub.</span></h1><p>A live look at my public repositories and contributions.</p></div>
+      <div class="github-profile-card"><img src="https://github.com/drjhn291.png" alt="GitHub avatar" class="github-avatar"><div class="github-profile-info"><b>drjhn291</b><span>@drjhn291</span><small id="github-bio">Developer · Tech enthusiast</small></div><a class="button button-outline" href="https://github.com/drjhn291" target="_blank" rel="noreferrer">View profile ↗</a></div>
+      <div class="github-stat-grid"><article class="github-stat-card"><span>PUBLIC REPOSITORIES</span><strong id="g-repos">—</strong><i>↗</i></article><article class="github-stat-card"><span>FOLLOWERS</span><strong id="g-followers">—</strong><i>◎</i></article><article class="github-stat-card"><span>FOLLOWING</span><strong id="g-following">—</strong><i>⌁</i></article><article class="github-stat-card"><span>STARS EARNED</span><strong id="g-stars">—</strong><i>✳</i></article><article class="github-stat-card"><span>TOTAL FORKS</span><strong id="g-forks">—</strong><i>⑂</i></article><article class="github-stat-card"><span>GITHUB SINCE</span><strong id="g-since">—</strong><i>⌘</i></article></div>
+      <div class="github-detail-grid"><article class="panel"><div class="panel-label">01 / LANGUAGE BREAKDOWN</div><h2 class="stats-subtitle">Languages across repositories</h2><div id="language-bars" class="language-bars"></div></article><article class="panel"><div class="panel-label">02 / RECENT ACTIVITY</div><h2 class="stats-subtitle">Latest public events</h2><div id="github-activity" class="github-activity"></div></article></div>
     </section>
 
-
     <section class="view section-wrap" id="discord" aria-labelledby="discord-title" hidden>
-      <div class="page-heading"><span class="eyebrow"><span class="pulse"></span> DISCORD</span><h1 id="discord-title">Discord <span>status.</span></h1></div>
-      <article class="discord-presence-card">
-        <div class="discord-user-row">
-          <img id="discord-avatar" class="discord-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Discord avatar">
-          <div class="discord-user-info"><b id="discord-username">Connecting to Discord…</b><span id="discord-status"><i class="presence-dot presence-offline"></i> Checking presence</span></div>
-          <span class="live-badge"><span class="pulse"></span> LIVE</span>
-        </div>
-        <div class="discord-activity" id="discord-activity"><span class="activity-icon">◌</span><div><b>Loading activity</b></div></div>
-        <div class="discord-spotify" id="discord-spotify" hidden></div>
-      </article>
+      <div class="page-heading"><span class="section-index">06 — CURRENT PRESENCE</span><h1>Somewhere on <span>Discord.</span></h1><p>A live snapshot of my Discord presence.</p></div>
+      <article class="discord-presence-card"><div class="discord-user-row"><img id="discord-avatar" class="discord-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Discord avatar"><div class="discord-user-info"><b id="discord-username">drjhn291</b><span id="discord-status"><i class="presence-dot presence-offline"></i> Checking presence</span></div><span class="live-badge"><span class="status-pulse"></span> LIVE</span></div><div class="discord-activity" id="discord-activity"><span class="activity-icon">◌</span><div><b>No activity</b></div></div><div class="discord-spotify" id="discord-spotify" hidden></div></article>
     </section>
 
     <section class="view section-wrap" id="contact" aria-labelledby="contact-title" hidden>
-      <div class="contact-wrap"><span class="eyebrow"><span class="pulse"></span> LET’S CONNECT</span><h1 id="contact-title">Find me <span>online.</span></h1><p>Want to check out my work or follow what I’m building? GitHub is the best place to find my projects and updates.</p><a class="button button-primary contact-button" href="https://github.com/drjhn291" target="_blank" rel="noreferrer"><i class="devicon-github-original"></i> Visit my GitHub <b>↗</b></a><div class="contact-handle"><span class="brand-mark">&lt;/&gt;</span><span>github.com/drjhn291</span></div></div>
+      <div class="contact-panel"><span class="section-index">07 — SAY HELLO</span><h1 id="contact-title">Let's make<br><span>something useful.</span></h1><p>Have a project in mind, want to talk tech, or just curious about what I'm building? Find me on GitHub.</p><a class="button button-primary" href="https://github.com/drjhn291" target="_blank" rel="noreferrer">Find me on GitHub <span>↗</span></a><div class="contact-watermark">d.</div></div>
     </section>
   </main>
 
-  <footer class="footer section-wrap"><a class="brand small-brand" href="#home" data-view="home"><span class="brand-mark">&lt;/&gt;</span><span>drjhn291</span></a><span>Build. Learn. Improve.</span><span>© <span id="year"></span> drjhn291</span></footer>
-  <script src="script.js?v=2"></script>
+  <footer class="footer section-wrap"><a class="brand footer-brand" href="#home" data-view="home"><span class="brand-symbol">d<span>.</span></span><span>drjhn291</span></a><span class="footer-motto">BUILT WITH CURIOSITY.</span><span>© <span id="year"></span> DRJHN291</span></footer>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
