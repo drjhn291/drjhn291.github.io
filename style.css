@@ -52,3 +52,42 @@ background-size:380px 320px;animation:star-drift 90s linear infinite}
 .project-visual .visual-glyph{transition:transform .4s ease,text-shadow .4s ease}
 .project-card:hover .visual-glyph{transform:scale(1.13) rotate(-5deg);text-shadow:0 0 38px #ff3b3b99}
 @media(prefers-reduced-motion:reduce){.button-primary:after,.status-pulse{animation:none!important}}
+
+
+/* Skills layout repair + premium cyber tool cards */
+.cyber-panel{position:relative;overflow:hidden;padding:25px;background:linear-gradient(145deg,#191516 0%,#111011 100%);border-color:#493036}
+.cyber-panel:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#ff3b4b 18%,#ff7b83 50%,#ff3b4b 82%,transparent);background-size:200% 100%;animation:cyber-line 7s linear infinite}
+@keyframes cyber-line{to{background-position:200% 0}}
+.cyber-panel .panel-heading{align-items:flex-start;margin-bottom:22px}
+.cyber-subtitle{margin:7px 0 0;color:#91898b;font-size:10px;letter-spacing:.1px}
+.cyber-panel .skills-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.cyber-panel .skill-card{position:relative;isolation:isolate;min-width:0;min-height:145px;padding:20px 10px 18px;gap:9px;overflow:hidden;border:1px solid #342a2c;border-radius:10px;background:linear-gradient(145deg,#1b1718,#121112);box-shadow:inset 0 1px 0 #ffffff08;animation:skill-appear .65s cubic-bezier(.2,.7,.2,1) both}
+.cyber-panel .skill-card:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 50% 0%,#ff35451c,transparent 65%);opacity:.45;transition:opacity .35s ease}
+.cyber-panel .skill-card:after{content:"";position:absolute;top:-80%;left:-55%;width:45%;height:260%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffff0b,transparent);transition:left .65s ease}
+.cyber-panel .skill-card:hover{transform:translateY(-7px);border-color:#a93643;background:linear-gradient(145deg,#241719,#151112);box-shadow:0 16px 35px #0007,0 0 24px #ff303018}
+.cyber-panel .skill-card:hover:before{opacity:1}
+.cyber-panel .skill-card:hover:after{left:125%}
+.tool-logo-wrap{width:43px;height:43px;border:1px solid #66303a;border-radius:12px;background:linear-gradient(145deg,#35171d,#1d1316);box-shadow:0 0 22px #ff34451a;transition:transform .35s ease,box-shadow .35s ease}
+.tool-logo{width:26px;height:26px}
+.cyber-panel .skill-card:hover .tool-logo-wrap{transform:translateY(-2px) scale(1.08);box-shadow:0 0 24px #ff344544}
+.cyber-panel .skill-card b{font-size:12px;letter-spacing:.1px}
+.cyber-panel .skill-card small{font-size:9px;color:#92898b;text-align:center}
+.skill-index{position:absolute;right:10px;top:9px;color:#625154;font:8px var(--mono);letter-spacing:.7px;transition:color .25s ease}
+.cyber-panel .skill-card:hover .skill-index{color:#ff737d}
+.cyber-panel .skill-card:nth-child(2){animation-delay:.05s}
+.cyber-panel .skill-card:nth-child(3){animation-delay:.1s}
+.cyber-panel .skill-card:nth-child(4){animation-delay:.15s}
+.cyber-panel .skill-card:nth-child(5){animation-delay:.2s}
+.cyber-panel .skill-card:nth-child(6){animation-delay:.25s}
+.cyber-panel .skill-card:nth-child(7){animation-delay:.3s}
+.cyber-panel .skill-card:nth-child(8){animation-delay:.35s}
+.cyber-panel .skill-card:nth-child(9){animation-delay:.4s}
+@keyframes skill-appear{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.stack-panel:not(.cyber-panel) .skill-card{position:relative;overflow:hidden}
+.stack-panel:not(.cyber-panel) .skill-card i{filter:grayscale(1) brightness(0) saturate(100%) invert(38%) sepia(78%) saturate(2100%) hue-rotate(326deg) brightness(105%) contrast(100%);transition:transform .3s ease,filter .3s ease}
+.stack-panel:not(.cyber-panel) .skill-card:hover i{transform:translateY(-3px) scale(1.12)}
+.project-card,.snapshot-card,.github-stat-card,.discord-activity,.discord-spotify{will-change:transform}
+.project-card:focus-within,.skill-card:focus-within{outline:1px solid #ff5965;outline-offset:3px}
+@media(max-width:900px){.cyber-panel .skills-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.cyber-panel{padding:18px}.cyber-panel .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cyber-panel .skill-card{min-height:132px}}
+@media(prefers-reduced-motion:reduce){.cyber-panel:before,.cyber-panel .skill-card,.cyber-panel .skill-card:after{animation:none!important;transition:none!important}}
