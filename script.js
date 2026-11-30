@@ -278,3 +278,128 @@ function connectLanyard() {
   lanyardSocket.addEventListener("error", () => lanyardSocket.close());
 }
 
+
+
+// Project Explorer filters, search and project detail modal.
+(() => {
+  const cards = [...document.querySelectorAll(".project-grid .project-card")];
+  const filters = [...document.querySelectorAll(".explorer-filter")];
+  const search = document.getElementById("project-search");
+  let activeFilter = "all";
+  const apply = () => {
+    const query = (search?.value || "").trim().toLowerCase();
+    cards.forEach(card => {
+      const categories = (card.dataset.category || "").split(" ");
+      const haystack = card.innerText.toLowerCase();
+      card.hidden = !( (activeFilter === "all" || categories.includes(activeFilter)) && haystack.includes(query) );
+    });
+  };
+  filters.forEach(button => button.addEventListener("click", () => {
+    activeFilter = button.dataset.filter;
+    filters.forEach(item => item.classList.toggle("active", item === button));
+    apply();
+  }));
+  search?.addEventListener("input", apply);
+  const overlay = document.getElementById("project-overlay");
+  cards.forEach(card => {
+    const button = card.querySelector(".project-details");
+    button?.addEventListener("click", () => {
+      const title = card.querySelector("h2")?.textContent || "Project";
+      const description = card.querySelector(".project-info p")?.textContent || "";
+      const tags = [...card.querySelectorAll(".tags span")].map(tag => tag.textContent);
+      const link = card.querySelector(".project-bottom a")?.href || "https://github.com/drjhn291";
+      document.getElementById("project-modal-title").textContent = title;
+      document.getElementById("project-modal-description").textContent = description;
+      const tagRoot = document.getElementById("project-modal-tags");
+      tagRoot.replaceChildren(...tags.map(label => { const span=document.createElement("span"); span.textContent=label; return span; }));
+      document.getElementById("project-modal-link").href = link;
+      overlay.hidden = false;
+    });
+  });
+})();
+
+// Interactive terminal and Ctrl+K command palette.
+(() => {
+  const terminalOverlay = document.getElementById("terminal-overlay");
+  const paletteOverlay = document.getElementById("palette-overlay");
+  const terminalInput = document.getElementById("terminal-input");
+  const paletteInput = document.getElementById("palette-input");
+  const output = document.getElementById("terminal-output");
+  const navItems = [
+    {label:"Home",detail:"Landing page",action:()=>showView("home")},
+    {label:"About",detail:"About me",action:()=>showView("about")},
+    {label:"Projects",detail:"Project Explorer",action:()=>showView("projects")},
+    {label:"Stack",detail:"Languages and tools",action:()=>showView("skills")},
+    {label:"Cybersecurity Lab",detail:"Security workbench",action:()=>showView("lab")},
+    {label:"GitHub",detail:"Public activity and stats",action:()=>showView("stats")},
+    {label:"Discord",detail:"Live presence",action:()=>showView("discord")},
+    {label:"Contact",detail:"Get in touch",action:()=>showView("contact")},
+    {label:"Open terminal",detail:"Interactive shell",action:openTerminal}
+  ];
+  let paletteIndex = 0;
+  let filteredItems = navItems;
+  function openTerminal(){paletteOverlay.hidden=true;terminalOverlay.hidden=false;setTimeout(()=>terminalInput.focus(),30);}
+  function openPalette(){terminalOverlay.hidden=true;paletteOverlay.hidden=false;paletteInput.value="";renderPalette();setTimeout(()=>paletteInput.focus(),30);}
+  function closeOverlays(){terminalOverlay.hidden=true;paletteOverlay.hidden=true;document.getElementById("project-overlay").hidden=true;}
+  document.getElementById("terminal-toggle")?.addEventListener("click",openTerminal);
+  document.querySelectorAll("[data-open-terminal]").forEach(button=>button.addEventListener("click",openTerminal));
+  document.getElementById("palette-toggle")?.addEventListener("click",openPalette);
+  document.querySelectorAll("[data-close-overlay]").forEach(button=>button.addEventListener("click",closeOverlays));
+  [terminalOverlay,paletteOverlay,document.getElementById("project-overlay")].forEach(overlay=>overlay.addEventListener("click",event=>{if(event.target===overlay)closeOverlays();}));
+  document.addEventListener("keydown",event=>{
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();openPalette();}
+    if(event.key==="Escape")closeOverlays();
+  });
+  const commands = {
+    help: "Available commands: help, about, projects, skills, lab, github, contact, clear, date.",
+    about: "drjhn291 — independent developer interested in software, cybersecurity and digital systems.",
+    projects: "Featured work: Footprint Audit, Offset Watcher, Discord Username Finder and Discord Badge Spoofer.",
+    skills: "Languages: Python, C, C++, C#, JavaScript, HTML and CSS. Tools include Git, Linux, Wireshark, Burp Suite, Nmap and more.",
+    lab: "Cybersecurity Lab: tools, responsible practice environments and technical research.",
+    github: "Opening github.com/drjhn291",
+    contact: "Find me on GitHub: github.com/drjhn291",
+    date: new Date().toLocaleDateString(),
+    clear: ""
+  };
+  function addLine(text, className="terminal-output-line"){
+    const p=document.createElement("p");p.className="terminal-line "+className;p.textContent=text;output.append(p);output.scrollTop=output.scrollHeight;
+  }
+  document.getElementById("terminal-form").addEventListener("submit",event=>{
+    event.preventDefault();
+    const command=terminalInput.value.trim().toLowerCase();
+    if(!command)return;
+    addLine("visitor@drjhn291 ~ $ "+command,"terminal-command");
+    terminalInput.value="";
+    if(command==="clear"){output.replaceChildren();return;}
+    if(commands[command]!==undefined)addLine(commands[command]);
+    else addLine("Command not found. Type 'help' to see available commands.");
+    if(command==="github")window.open("https://github.com/drjhn291","_blank","noopener");
+    if(command==="projects")showView("projects");
+    if(command==="skills")showView("skills");
+    if(command==="lab")showView("lab");
+    if(command==="about")showView("about");
+    if(command==="contact")showView("contact");
+  });
+  function renderPalette(){
+    const query=paletteInput.value.trim().toLowerCase();
+    filteredItems=navItems.filter(item=>(item.label+" "+item.detail).toLowerCase().includes(query));
+    paletteIndex=0;
+    const root=document.getElementById("palette-results");root.replaceChildren();
+    filteredItems.forEach((item,index)=>{
+      const button=document.createElement("button");button.type="button";button.className="palette-item"+(index===0?" active":"");
+      const label=document.createElement("span");label.textContent=item.label;
+      const detail=document.createElement("small");detail.textContent=item.detail;
+      button.append(label,detail);button.addEventListener("click",()=>{closeOverlays();item.action();});root.append(button);
+    });
+    if(!filteredItems.length){const empty=document.createElement("p");empty.className="terminal-output-line";empty.textContent="No matching commands.";root.append(empty);}
+  }
+  paletteInput.addEventListener("input",renderPalette);
+  paletteInput.addEventListener("keydown",event=>{
+    if(event.key==="ArrowDown"||event.key==="ArrowUp"){
+      event.preventDefault();paletteIndex=(paletteIndex+(event.key==="ArrowDown"?1:-1)+filteredItems.length)%Math.max(1,filteredItems.length);
+      document.querySelectorAll(".palette-item").forEach((item,index)=>item.classList.toggle("active",index===paletteIndex));
+    }
+    if(event.key==="Enter"&&filteredItems[paletteIndex]){closeOverlays();filteredItems[paletteIndex].action();}
+  });
+  renderPalette();
+})();
