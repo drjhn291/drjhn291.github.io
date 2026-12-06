@@ -378,7 +378,7 @@ function connectLanyard() {
     {label:"Cybersecurity Lab",detail:"Security workbench",action:()=>showView("lab")},
     {label:"GitHub",detail:"Public activity and stats",action:()=>showView("stats")},
     {label:"Discord",detail:"Live presence",action:()=>showView("discord")},
-    {label:"Support",detail:"Support the projects on Ko-fi",action:()=>showView("support")},
+    {label:"Support",detail:"Support information",action:()=>showView("support")},
     {label:"Contact",detail:"Get in touch",action:()=>showView("contact")},
     {label:"Privacy & cookies",detail:"Privacy information and cookie policy",action:()=>showView("privacy")},
     {label:"Open terminal",detail:"Interactive shell",action:openTerminal}
@@ -405,7 +405,7 @@ function connectLanyard() {
     lab: "Cybersecurity Lab: tools, responsible practice environments and technical research.",
     github: "Opening github.com/drjhn291",
     contact: "Find me on GitHub: github.com/drjhn291",
-    support: "Support the projects on Ko-fi: ko-fi.com/drjhn291",
+    support: "Support is currently unavailable.",
     date: new Date().toLocaleDateString(),
     clear: ""
   };
