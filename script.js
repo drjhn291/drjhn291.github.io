@@ -68,10 +68,14 @@ function showView(viewName, updateHistory = true) {
     githubDashboardLoaded = true;
     loadGitHubDashboard();
   }
-  if (viewName === "discord" && !discordPresenceStarted) {
-    discordPresenceStarted = true;
-    loadDiscordPresence();
-    connectLanyard();
+  if (viewName === "discord") {
+    if (!discordPresenceStarted) {
+      discordPresenceStarted = true;
+      loadDiscordPresence();
+    }
+    if (!lanyardEnabled) connectLanyard();
+  } else if (lanyardEnabled) {
+    stopLanyard();
   }
   const views = [...document.querySelectorAll(".view")];
   const target = document.getElementById(viewName);
@@ -213,6 +217,7 @@ async function loadGitHubDashboard() {
 // Live Discord presence via the public Lanyard service.
 const DISCORD_USER_ID = "713321239531356230";
 let lanyardSocket;
+let lanyardEnabled = false;
 let lanyardHeartbeat;
 let lanyardReconnectTimer;
 
@@ -298,9 +303,12 @@ async function loadDiscordPresence() {
 }
 
 function connectLanyard() {
+  if (lanyardSocket && (lanyardSocket.readyState === WebSocket.CONNECTING || lanyardSocket.readyState === WebSocket.OPEN)) return;
+  lanyardEnabled = true;
   clearTimeout(lanyardReconnectTimer);
-  lanyardSocket = new WebSocket("wss://api.lanyard.rest/socket");
-  lanyardSocket.addEventListener("message", event => {
+  const socket = new WebSocket("wss://api.lanyard.rest/socket");
+  lanyardSocket = socket;
+  socket.addEventListener("message", event => {
     let packet;
     try { packet = JSON.parse(event.data); } catch (_) { return; }
     if (packet.op === 1) {
@@ -316,11 +324,21 @@ function connectLanyard() {
       renderDiscordPresence(packet.d);
     }
   });
-  lanyardSocket.addEventListener("close", () => {
+  socket.addEventListener("close", () => {
     clearInterval(lanyardHeartbeat);
-    lanyardReconnectTimer = setTimeout(connectLanyard, 10000);
+    if (lanyardSocket === socket) lanyardSocket = null;
+    if (lanyardEnabled) lanyardReconnectTimer = setTimeout(connectLanyard, 10000);
   });
-  lanyardSocket.addEventListener("error", () => lanyardSocket.close());
+  socket.addEventListener("error", () => socket.close());
+}
+
+function stopLanyard() {
+  lanyardEnabled = false;
+  clearInterval(lanyardHeartbeat);
+  clearTimeout(lanyardReconnectTimer);
+  const socket = lanyardSocket;
+  lanyardSocket = null;
+  if (socket && socket.readyState < WebSocket.CLOSING) socket.close(1000, "Discord section closed");
 }
 
 
