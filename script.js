@@ -194,7 +194,7 @@ async function loadGitHubDashboard() {
     };
     const recent = events.filter(event => labels[event.type]).slice(0, 6);
     setHTML("github-activity", recent.length ? recent.map(event => {
-      const repoName = event.repo?.name || "GitHub";
+      const repoName = (event.repo?.name || "GitHub").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
       const when = new Date(event.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
       return `<div class="activity-item"><b>${labels[event.type]}</b><span>${repoName} · ${when}</span></div>`;
     }).join("") : '<p class="muted">No recent public events found.</p>');
@@ -380,6 +380,7 @@ function connectLanyard() {
     {label:"Discord",detail:"Live presence",action:()=>showView("discord")},
     {label:"Support",detail:"Support the projects on Ko-fi",action:()=>showView("support")},
     {label:"Contact",detail:"Get in touch",action:()=>showView("contact")},
+    {label:"Privacy & cookies",detail:"Privacy information and cookie policy",action:()=>showView("privacy")},
     {label:"Open terminal",detail:"Interactive shell",action:openTerminal}
   ];
   let paletteIndex = 0;
