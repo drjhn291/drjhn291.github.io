@@ -58,6 +58,11 @@
 
 const USER = "drjhn291";
 const REPOS = ["footprint-audit", "offset-watcher", "discord-username-finder", "discord-badge-spoofer"];
+const DISCORD_USER_ID = "713321239531356230";
+let lanyardSocket;
+let lanyardEnabled = false;
+let lanyardHeartbeat;
+let lanyardReconnectTimer;
 let githubDashboardLoaded = false;
 let discordPresenceStarted = false;
 
@@ -215,12 +220,6 @@ async function loadGitHubDashboard() {
 
 
 // Live Discord presence via the public Lanyard service.
-const DISCORD_USER_ID = "713321239531356230";
-let lanyardSocket;
-let lanyardEnabled = false;
-let lanyardHeartbeat;
-let lanyardReconnectTimer;
-
 function setDiscordText(id, value) {
   const node = document.getElementById(id);
   if (node) node.textContent = value;
