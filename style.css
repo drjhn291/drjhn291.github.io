@@ -801,3 +801,146 @@ body.is-booting{overflow:hidden}
   body.mobile-device .code-window{animation:none!important}
 }
 
+
+
+/* Mobile-only layout repair: keep every section reachable and prevent footer overlap. */
+@media (max-width:760px), (pointer:coarse) and (max-width:1024px) {
+  body.mobile-device {
+    padding-bottom:calc(174px + env(safe-area-inset-bottom)) !important;
+  }
+  body.mobile-device .topbar {
+    height:62px !important;
+    min-height:62px !important;
+    padding:0 5% !important;
+    justify-content:flex-start !important;
+  }
+  body.mobile-device .topbar nav {
+    position:fixed !important;
+    top:auto !important;
+    left:10px !important;
+    right:10px !important;
+    bottom:calc(10px + env(safe-area-inset-bottom)) !important;
+    width:auto !important;
+    height:58px !important;
+    min-height:58px !important;
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:5px !important;
+    padding:6px !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    border-radius:15px !important;
+    background:#171113 !important;
+    border:1px solid #633039 !important;
+    box-shadow:0 8px 24px #000b !important;
+  }
+  body.mobile-device .topbar nav::-webkit-scrollbar { display:none !important; }
+  body.mobile-device .nav-link {
+    flex:0 0 auto !important;
+    width:auto !important;
+    min-width:68px !important;
+    height:43px !important;
+    padding:0 12px !important;
+    white-space:nowrap !important;
+    font-size:11px !important;
+    border-radius:10px !important;
+  }
+  body.mobile-device .nav-link.active {
+    background:#4a1921 !important;
+    color:#fff !important;
+  }
+  body.mobile-device .quick-actions {
+    position:fixed !important;
+    z-index:49 !important;
+    left:auto !important;
+    right:12px !important;
+    bottom:calc(80px + env(safe-area-inset-bottom)) !important;
+    display:flex !important;
+    gap:8px !important;
+    max-width:calc(100vw - 24px) !important;
+  }
+  body.mobile-device .quick-actions button {
+    min-height:42px !important;
+    padding:9px 13px !important;
+    border-radius:12px !important;
+    font-size:11px !important;
+    box-shadow:0 5px 16px #0009 !important;
+  }
+  body.mobile-device .app-shell { min-height:0 !important; }
+  body.mobile-device .view { padding-bottom:44px !important; }
+  body.mobile-device .footer {
+    margin-bottom:8px !important;
+    padding-bottom:12px !important;
+    min-height:54px;
+    align-items:center;
+  }
+  body.mobile-device .support-layout {
+    display:flex !important;
+    flex-direction:column !important;
+    gap:14px !important;
+  }
+  body.mobile-device .support-card {
+    display:flex !important;
+    flex-direction:column !important;
+    min-height:0 !important;
+    border-radius:18px !important;
+    overflow:hidden !important;
+  }
+  body.mobile-device .support-art {
+    height:170px !important;
+    margin-top:42px !important;
+  }
+  body.mobile-device .support-copy {
+    padding:0 20px 22px !important;
+  }
+  body.mobile-device .support-copy h2 {
+    font-size:clamp(34px,9vw,42px) !important;
+    line-height:1.05 !important;
+  }
+  body.mobile-device .support-copy p,
+  body.mobile-device .support-note p {
+    font-size:13px !important;
+    line-height:1.75 !important;
+  }
+  body.mobile-device .support-button {
+    width:100% !important;
+    justify-content:center !important;
+    min-height:48px !important;
+  }
+  body.mobile-device .support-side {
+    display:grid !important;
+    grid-template-columns:1fr !important;
+    gap:12px !important;
+  }
+  body.mobile-device .support-note {
+    padding:20px !important;
+    border-radius:16px !important;
+  }
+  body.mobile-device .support-note-icon {
+    width:48px !important;
+    height:48px !important;
+    margin:17px 0 15px !important;
+  }
+  body.mobile-device .support-note h3 { font-size:19px !important; }
+  body.mobile-device .support-inline-link {
+    display:inline-flex !important;
+    align-items:center;
+    min-height:42px;
+    margin-top:9px;
+  }
+  body.mobile-device .support-bottom-line {
+    flex-wrap:wrap !important;
+    line-height:1.7 !important;
+    font-size:8px !important;
+    padding:15px 2px !important;
+  }
+}
+@media (max-width:390px) {
+  body.mobile-device .quick-actions button { padding:8px 10px !important; }
+  body.mobile-device .nav-link { min-width:64px !important; }
+}
