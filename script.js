@@ -273,16 +273,13 @@ function renderDiscordPresence(presence) {
     if (presence.listening_to_spotify && spotify) {
       spotifyRoot.hidden = false;
       spotifyRoot.replaceChildren();
-      const cover = document.createElement("img");
-      cover.src = spotify.album_art_url || "";
-      cover.alt = "Album artwork";
       const details = document.createElement("div");
       const title = document.createElement("b");
       title.textContent = "♫ " + (spotify.song || "Listening on Spotify");
       const subtitle = document.createElement("small");
       subtitle.textContent = [spotify.artist, spotify.album].filter(Boolean).join(" · ");
       details.append(title, subtitle);
-      spotifyRoot.append(cover, details);
+      spotifyRoot.append(details);
     } else {
       spotifyRoot.hidden = true;
       spotifyRoot.replaceChildren();
