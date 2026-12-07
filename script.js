@@ -284,7 +284,7 @@ async function loadGitHubDashboard() {
     lab: "Cybersecurity Lab: tools, responsible practice environments and technical research.",
     github: "Opening github.com/drjhn291",
     contact: "Find me on GitHub: github.com/drjhn291",
-    support: "Support is currently unavailable.",
+    support: "Support the work: star the repositories you like and follow drjhn291 on GitHub.",
     date: new Date().toLocaleDateString(),
     clear: ""
   };
