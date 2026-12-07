@@ -586,7 +586,7 @@ body.is-booting{overflow:hidden}
   .support-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}
 }
 @media(max-width:760px){
-  body.mobile-device .topbar nav{grid-template-columns:repeat(8,minmax(0,1fr))}
+  body.mobile-device .topbar nav{grid-template-columns:repeat(7,minmax(0,1fr))}
   .support-card{grid-template-columns:1fr;min-height:0}
   .support-topline{left:17px;right:17px;top:17px;font-size:8px}
   .support-art{height:230px;margin-top:30px}
