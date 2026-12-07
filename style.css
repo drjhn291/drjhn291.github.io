@@ -944,3 +944,162 @@ body.is-booting{overflow:hidden}
   body.mobile-device .quick-actions button { padding:8px 10px !important; }
   body.mobile-device .nav-link { min-width:64px !important; }
 }
+
+
+/* Final mobile redesign: navigation belongs to the page, never floats over content. */
+@media (max-width:760px), (pointer:coarse) and (max-width:1024px) {
+  body.mobile-device {
+    padding-bottom:0 !important;
+    overflow-x:hidden;
+  }
+  body.mobile-device .topbar {
+    position:sticky !important;
+    top:0 !important;
+    z-index:60 !important;
+    display:grid !important;
+    grid-template-columns:1fr auto !important;
+    grid-template-rows:auto auto !important;
+    align-items:center !important;
+    gap:7px 10px !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    padding:calc(9px + env(safe-area-inset-top)) 5% 8px !important;
+    background:#0b090c !important;
+    border-bottom:1px solid #633039 !important;
+    box-shadow:0 7px 22px #000b !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+  body.mobile-device .topbar > .brand {
+    grid-column:1;
+    grid-row:1;
+    margin:0 !important;
+    font-size:16px !important;
+  }
+  body.mobile-device .topbar > .nav-contact {
+    grid-column:2;
+    grid-row:1;
+    display:inline-flex !important;
+    align-items:center;
+    justify-content:center;
+    margin:0 !important;
+    padding:9px 11px !important;
+    white-space:nowrap;
+    font-size:10px !important;
+  }
+  body.mobile-device .topbar nav {
+    position:static !important;
+    inset:auto !important;
+    grid-column:1/-1 !important;
+    grid-row:2 !important;
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    justify-content:flex-start !important;
+    align-items:center !important;
+    width:calc(100% + 10.5%) !important;
+    height:auto !important;
+    min-height:0 !important;
+    margin:0 0 0 -5.5% !important;
+    padding:3px 5.5% 2px !important;
+    gap:6px !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+  body.mobile-device .topbar nav::-webkit-scrollbar { display:none !important; }
+  body.mobile-device .nav-link {
+    position:relative !important;
+    flex:0 0 auto !important;
+    width:auto !important;
+    min-width:0 !important;
+    height:38px !important;
+    padding:0 13px !important;
+    border:1px solid #38272b !important;
+    border-radius:9px !important;
+    background:#151113 !important;
+    color:#b6a9ab !important;
+    font-size:11px !important;
+    line-height:1 !important;
+    white-space:nowrap !important;
+  }
+  body.mobile-device .nav-link.active {
+    border-color:#a33c48 !important;
+    background:#3a151b !important;
+    color:#fff !important;
+  }
+  body.mobile-device .nav-link:after { display:none !important; }
+
+  /* Quick tools sit after the page content, not over the viewport. */
+  body.mobile-device .quick-actions {
+    position:static !important;
+    inset:auto !important;
+    z-index:auto !important;
+    display:flex !important;
+    justify-content:flex-start !important;
+    flex-wrap:wrap !important;
+    gap:9px !important;
+    width:90% !important;
+    max-width:1160px !important;
+    margin:0 auto 22px !important;
+    padding:14px 0 0 !important;
+    background:transparent !important;
+  }
+  body.mobile-device .quick-actions button {
+    position:static !important;
+    min-height:44px !important;
+    padding:10px 15px !important;
+    border:1px solid #633039 !important;
+    border-radius:10px !important;
+    background:#171113 !important;
+    color:#f4e9ea !important;
+    box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+    font-size:11px !important;
+  }
+  body.mobile-device .app-shell { min-height:0 !important; }
+  body.mobile-device .view {
+    position:relative;
+    z-index:1;
+    padding-top:34px !important;
+    padding-bottom:38px !important;
+    scroll-margin-top:125px;
+  }
+  body.mobile-device .view#home { padding-top:0 !important; }
+  body.mobile-device .footer {
+    position:relative !important;
+    z-index:1 !important;
+    margin:0 auto !important;
+    padding:20px 0 calc(24px + env(safe-area-inset-bottom)) !important;
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    gap:14px !important;
+    background:transparent !important;
+  }
+  body.mobile-device .footer-brand { grid-column:1 !important; }
+  body.mobile-device .footer-support,
+  body.mobile-device .footer-legal { min-height:36px; display:flex; align-items:center; }
+  body.mobile-device .footer>span:last-child { grid-column:1/-1 !important; margin:0 !important; }
+  body.mobile-device .overlay-backdrop {
+    z-index:1000 !important;
+    padding:12px !important;
+    align-items:center !important;
+  }
+  body.mobile-device .interactive-window {
+    width:100% !important;
+    max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    overflow:auto !important;
+  }
+}
+@media (max-width:390px) {
+  body.mobile-device .topbar { padding-left:4% !important; padding-right:4% !important; }
+  body.mobile-device .topbar nav { width:calc(100% + 8.4%) !important; margin-left:-4.2% !important; padding-left:4.2% !important; padding-right:4.2% !important; }
+  body.mobile-device .nav-link { padding:0 11px !important; font-size:10px !important; }
+}
