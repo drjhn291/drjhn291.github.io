@@ -58,13 +58,7 @@
 
 const USER = "drjhn291";
 const REPOS = ["footprint-audit", "offset-watcher", "discord-username-finder", "discord-badge-spoofer"];
-const DISCORD_USER_ID = "713321239531356230";
-let lanyardSocket;
-let lanyardEnabled = false;
-let lanyardHeartbeat;
-let lanyardReconnectTimer;
 let githubDashboardLoaded = false;
-let discordPresenceStarted = false;
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -72,15 +66,6 @@ function showView(viewName, updateHistory = true) {
   if (viewName === "stats" && !githubDashboardLoaded) {
     githubDashboardLoaded = true;
     loadGitHubDashboard();
-  }
-  if (viewName === "discord") {
-    if (!discordPresenceStarted) {
-      discordPresenceStarted = true;
-      loadDiscordPresence();
-    }
-    if (!lanyardEnabled) connectLanyard();
-  } else if (lanyardEnabled) {
-    stopLanyard();
   }
   const views = [...document.querySelectorAll(".view")];
   const target = document.getElementById(viewName);
@@ -219,125 +204,6 @@ async function loadGitHubDashboard() {
 
 
 
-// Live Discord presence via the public Lanyard service.
-function setDiscordText(id, value) {
-  const node = document.getElementById(id);
-  if (node) node.textContent = value;
-}
-
-function renderDiscordPresence(presence) {
-  if (!presence) return;
-  const user = presence.discord_user || {};
-  const status = presence.discord_status || "offline";
-  const statusNames = { online: "Online", idle: "Idle", dnd: "Do not disturb", offline: "Offline" };
-  const statusNode = document.getElementById("discord-status");
-  if (statusNode) {
-    statusNode.replaceChildren();
-    const dot = document.createElement("i");
-    dot.className = "presence-dot presence-" + (status === "dnd" ? "dnd" : status);
-    statusNode.append(dot, document.createTextNode(statusNames[status] || "Offline"));
-  }
-  setDiscordText("discord-username", user.global_name || user.username || "Discord user");
-  const avatar = document.getElementById("discord-avatar");
-  if (avatar && user.id && user.avatar) {
-    const ext = user.avatar.startsWith("a_") ? "gif" : "png";
-    avatar.src = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${ext}?size=128`;
-  }
-
-  const activityRoot = document.getElementById("discord-activity");
-  const spotifyRoot = document.getElementById("discord-spotify");
-  if (activityRoot) {
-    const activity = (presence.activities || []).find(item => {
-      const activityName = (item.name || "").toLowerCase();
-      const isSpotifyActivity = activityName.includes("spotify") || (presence.listening_to_spotify && item.type === 2);
-      return item.type !== 4 && !isSpotifyActivity;
-    });
-    activityRoot.replaceChildren();
-    const icon = document.createElement("span");
-    icon.className = "activity-icon";
-    icon.textContent = activity ? "◈" : "◌";
-    const details = document.createElement("div");
-    const title = document.createElement("b");
-    title.textContent = activity ? (activity.name || "Activity") : "No activity";
-    details.append(title);
-    if (activity) {
-      const subtitle = document.createElement("small");
-      subtitle.textContent = [activity.details, activity.state].filter(Boolean).join(" · ") || "Active on Discord";
-      details.append(subtitle);
-    }
-    activityRoot.append(icon, details);
-  }
-
-  if (spotifyRoot) {
-    const spotify = presence.spotify;
-    if (presence.listening_to_spotify && spotify) {
-      spotifyRoot.hidden = false;
-      spotifyRoot.replaceChildren();
-      const details = document.createElement("div");
-      const title = document.createElement("b");
-      title.textContent = "♫ " + (spotify.song || "Listening on Spotify");
-      const subtitle = document.createElement("small");
-      subtitle.textContent = [spotify.artist, spotify.album].filter(Boolean).join(" · ");
-      details.append(title, subtitle);
-      spotifyRoot.append(details);
-    } else {
-      spotifyRoot.hidden = true;
-      spotifyRoot.replaceChildren();
-    }
-  }
-}
-
-async function loadDiscordPresence() {
-  try {
-    const response = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`);
-    const result = await response.json();
-    if (result.success && result.data) renderDiscordPresence(result.data);
-    else setDiscordText("discord-username", "Presence unavailable");
-  } catch (_) {
-    setDiscordText("discord-username", "Discord presence temporarily unavailable");
-  }
-}
-
-function connectLanyard() {
-  if (lanyardSocket && (lanyardSocket.readyState === WebSocket.CONNECTING || lanyardSocket.readyState === WebSocket.OPEN)) return;
-  lanyardEnabled = true;
-  clearTimeout(lanyardReconnectTimer);
-  const socket = new WebSocket("wss://api.lanyard.rest/socket");
-  lanyardSocket = socket;
-  socket.addEventListener("message", event => {
-    let packet;
-    try { packet = JSON.parse(event.data); } catch (_) { return; }
-    if (packet.op === 1) {
-      const interval = packet.d.heartbeat_interval;
-      clearInterval(lanyardHeartbeat);
-      lanyardHeartbeat = setInterval(() => {
-        if (lanyardSocket.readyState === WebSocket.OPEN) lanyardSocket.send(JSON.stringify({op:3}));
-      }, interval);
-      lanyardSocket.send(JSON.stringify({op:2,d:{subscribe_to_id:DISCORD_USER_ID}}));
-    } else if (packet.op === 0 && packet.t === "INIT_STATE") {
-      renderDiscordPresence(packet.d);
-    } else if (packet.op === 0 && packet.t === "PRESENCE_UPDATE") {
-      renderDiscordPresence(packet.d);
-    }
-  });
-  socket.addEventListener("close", () => {
-    clearInterval(lanyardHeartbeat);
-    if (lanyardSocket === socket) lanyardSocket = null;
-    if (lanyardEnabled) lanyardReconnectTimer = setTimeout(connectLanyard, 10000);
-  });
-  socket.addEventListener("error", () => socket.close());
-}
-
-function stopLanyard() {
-  lanyardEnabled = false;
-  clearInterval(lanyardHeartbeat);
-  clearTimeout(lanyardReconnectTimer);
-  const socket = lanyardSocket;
-  lanyardSocket = null;
-  if (socket && socket.readyState < WebSocket.CLOSING) socket.close(1000, "Discord section closed");
-}
-
-
 
 // Project Explorer filters, search and project detail modal.
 (() => {
@@ -391,7 +257,6 @@ function stopLanyard() {
     {label:"Stack",detail:"Languages and tools",action:()=>showView("skills")},
     {label:"Cybersecurity Lab",detail:"Security workbench",action:()=>showView("lab")},
     {label:"GitHub",detail:"Public activity and stats",action:()=>showView("stats")},
-    {label:"Discord",detail:"Live presence",action:()=>showView("discord")},
     {label:"Support",detail:"Support information",action:()=>showView("support")},
     {label:"Contact",detail:"Get in touch",action:()=>showView("contact")},
     {label:"Privacy & cookies",detail:"Privacy information and cookie policy",action:()=>showView("privacy")},
