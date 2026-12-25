@@ -1,8 +1,18 @@
 
-// SYSTEM BOOT — short intro, then reveal the portfolio once the page is ready.
+// Enforce HTTPS on GitHub Pages if accessed over plain HTTP.
+if (location.protocol === "http:" && location.hostname.endsWith("github.io")) {
+  location.replace("https:" + location.href.slice(5));
+}
+
+// SYSTEM BOOT — short intro once per session, then reveal the portfolio.
 (() => {
   const screen = document.getElementById("boot-screen");
   if (!screen) return;
+  if (sessionStorage.getItem("drjhn_booted")) {
+    screen.remove();
+    return;
+  }
+  sessionStorage.setItem("drjhn_booted", "1");
   document.body.classList.add("is-booting");
   const lines = [...screen.querySelectorAll("[data-boot-line]")];
   const bar = document.getElementById("boot-progress-bar");
@@ -85,6 +95,19 @@ function showView(viewName, updateHistory = true) {
       else control.removeAttribute("aria-current");
     }
   });
+
+  const titles = {
+    home: "drjhn291 — Developer Portfolio",
+    about: "About — drjhn291",
+    projects: "Projects — drjhn291",
+    skills: "Stack & Tools — drjhn291",
+    lab: "Cybersecurity Lab — drjhn291",
+    stats: "GitHub Activity — drjhn291",
+    support: "Support — drjhn291",
+    privacy: "Privacy & Legal — drjhn291",
+    contact: "Contact — drjhn291"
+  };
+  document.title = titles[viewName] || "drjhn291 — Developer Portfolio";
 
   if (updateHistory) history.pushState({ view: viewName }, "", `#${viewName}`);
   window.scrollTo({ top: 0, behavior: "smooth" });

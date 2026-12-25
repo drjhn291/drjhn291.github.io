@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://drjhn291.github.io/sitemap.xml

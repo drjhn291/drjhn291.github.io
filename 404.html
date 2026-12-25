@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09080e">
+  <meta name="robots" content="noindex">
+  <title>404 — Page Not Found | drjhn291</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2215%22 fill=%22%230b090b%22/%3E%3Cpath d=%22M39 13h-8v15a14 14 0 1 0 8 12V13Zm-8 35a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z%22 fill=%22%23f5eeee%22/%3E%3Ccircle cx=%2248%22 cy=%2248%22 r=%225%22 fill=%22%23ff5965%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css?v=14">
+  <style>
+    .not-found-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .not-found-card {
+      width: min(560px, 100%);
+      padding: 36px;
+      border: 1px solid #482027;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #1b1718, #121015);
+      box-shadow: 0 24px 70px #0009, 0 0 50px #ff303018;
+    }
+    .not-found-code {
+      font-size: clamp(64px, 14vw, 108px);
+      line-height: .95;
+      letter-spacing: -4px;
+      font-weight: 700;
+      margin: 14px 0 10px;
+    }
+    .not-found-code span { color: var(--red); }
+    .not-found-card p {
+      color: #a69eaf;
+      font-size: 14px;
+      line-height: 1.75;
+      margin: 0 0 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <main class="not-found-shell">
+    <section class="not-found-card" aria-labelledby="nf-title">
+      <span class="section-index">ERROR // ROUTE NOT FOUND</span>
+      <h1 class="not-found-code" id="nf-title">4<span>0</span>4</h1>
+      <p>The page or resource you requested does not exist or has been moved.</p>
+      <a class="button button-primary" href="/">Back to portfolio <span>↗</span></a>
+    </section>
+  </main>
+</body>
+</html>
