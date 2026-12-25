@@ -1103,3 +1103,22 @@ body.is-booting{overflow:hidden}
   body.mobile-device .topbar nav { width:calc(100% + 8.4%) !important; margin-left:-4.2% !important; padding-left:4.2% !important; padding-right:4.2% !important; }
   body.mobile-device .nav-link { padding:0 11px !important; font-size:10px !important; }
 }
+
+
+/* x1000 Polish: accessibility, scroll progress, legal banner & desktop card spotlight */
+.skip-link{position:fixed;left:16px;top:-60px;z-index:200;padding:10px 14px;border-radius:8px;background:#ff3b3b;color:#fff;font:600 12px var(--mono);transition:top .15s ease}
+.skip-link:focus{top:16px;outline:2px solid #fff;outline-offset:2px}
+:focus-visible{outline:2px solid #ff5965;outline-offset:2px}
+.scroll-progress{position:fixed;top:0;left:0;z-index:60;height:2px;width:0%;background:linear-gradient(90deg,#b51d2a,#ff5965,#ffb4ba);pointer-events:none;transition:width .08s linear}
+.legal-banner{display:flex;align-items:flex-start;gap:14px;margin-top:20px;padding:16px 20px;border:1px solid #482027;border-radius:10px;background:linear-gradient(120deg,#181214,#121015)}
+.legal-banner>span{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border:1px solid #6b2730;border-radius:8px;background:#261216;color:#ff7b85;font-size:14px}
+.legal-banner p{margin:0;color:#b2a8b8;font-size:11px;line-height:1.7}
+.legal-banner strong{color:#f4f0fa}
+.legal-small{color:#9b94a8;font-size:10px;line-height:1.6;margin:0 0 18px}
+@media(hover:hover) and (pointer:fine){
+  .project-card,.snapshot-card{position:relative}
+  .project-card::before,.snapshot-card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,59,59,.10),transparent 65%);z-index:0}
+  .project-card:hover::before,.snapshot-card:hover::before{opacity:1}
+  .project-card>*,.snapshot-card>*{position:relative;z-index:1}
+}
+@media(prefers-reduced-motion:reduce){.scroll-progress,.project-card::before,.snapshot-card::before{display:none!important}}

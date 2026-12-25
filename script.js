@@ -73,7 +73,7 @@ let githubDashboardLoaded = false;
 document.getElementById("year").textContent = new Date().getFullYear();
 
 function showView(viewName, updateHistory = true) {
-  if (viewName === "stats" && !githubDashboardLoaded) {
+  if (!githubDashboardLoaded) {
     githubDashboardLoaded = true;
     loadGitHubDashboard();
   }
@@ -139,12 +139,22 @@ async function loadGitHubDashboard() {
   };
 
   const apiFetch = async path => {
+    const cacheKey = `drjhn_gh_${path}`;
+    try {
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Date.now() - parsed.ts < 600000) return parsed.data;
+      }
+    } catch {}
     const response = await fetch(`https://api.github.com/${path}`, {
       headers: { Accept: "application/vnd.github+json" },
       cache: "no-store"
     });
     if (!response.ok) throw new Error(`GitHub API ${response.status}`);
-    return response.json();
+    const data = await response.json();
+    try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data })); } catch {}
+    return data;
   };
 
   const profileTask = apiFetch(`users/${USER}`).then(profile => {
@@ -300,36 +310,76 @@ async function loadGitHubDashboard() {
     if(event.key==="Escape")closeOverlays();
   });
   const commands = {
-    help: "Available commands: help, about, projects, skills, lab, github, contact, clear, date.",
+    help: "Commands: help, whoami, neofetch, ls, about, projects, skills, lab, stats, privacy, legal, support, contact, open <repo>, clear, date.",
+    whoami: "visitor@drjhn291 (public portfolio session — client-side only, zero tracking)",
+    ls: "home/  about/  projects/  stack/  cyber-lab/  github/  support/  privacy/  contact/",
+    neofetch: "drjhn291@github.io\n------------------\nOS: Static Web (GitHub Pages)\nStack: C++20, Python, C, C#, JS\nFocus: Software, OSINT & Cybersecurity\nLicense: MIT (Open Source)",
     about: "drjhn291 — independent developer interested in software, cybersecurity and digital systems.",
-    projects: "Featured work: Footprint Audit, Offset Watcher, Discord Username Finder and Discord Badge Spoofer.",
-    skills: "Languages: Python, C, C++, C#, JavaScript, HTML and CSS. Tools include Git, Linux, Wireshark, Burp Suite, Nmap and more.",
+    projects: "Featured work: footprint-audit, offset-watcher, discord-username-finder, discord-badge-spoofer. Type 'open <repo>' to inspect on GitHub.",
+    skills: "Languages: Python, C, C++, C#, JavaScript, HTML, CSS. Tools: Git, Linux, Wireshark, Burp Suite, Nmap, Ghidra, IDA Pro.",
     lab: "Cybersecurity Lab: tools, responsible practice environments and technical research.",
+    stats: "Switching to live GitHub activity & language breakdown...",
+    privacy: "Opening Privacy, Cookies & Legal Notice...",
+    legal: "Personal non-commercial portfolio by drjhn291. MIT License. Zero analytics or tracking cookies.",
     github: "Opening github.com/drjhn291",
     contact: "Find me on GitHub: github.com/drjhn291",
     support: "Support the work: star the repositories you like and follow drjhn291 on GitHub.",
     date: new Date().toLocaleDateString(),
     clear: ""
   };
+  const cmdHistory = [];
+  let historyIndex = -1;
   function addLine(text, className="terminal-output-line"){
     const p=document.createElement("p");p.className="terminal-line "+className;p.textContent=text;output.append(p);output.scrollTop=output.scrollHeight;
   }
+  terminalInput.addEventListener("keydown", event => {
+    if (event.key === "ArrowUp" && cmdHistory.length) {
+      event.preventDefault();
+      historyIndex = historyIndex <= 0 ? cmdHistory.length - 1 : historyIndex - 1;
+      terminalInput.value = cmdHistory[historyIndex];
+    } else if (event.key === "ArrowDown" && cmdHistory.length) {
+      event.preventDefault();
+      historyIndex = historyIndex >= cmdHistory.length - 1 ? -1 : historyIndex + 1;
+      terminalInput.value = historyIndex === -1 ? "" : cmdHistory[historyIndex];
+    } else if (event.key === "Tab") {
+      event.preventDefault();
+      const val = terminalInput.value.trim().toLowerCase();
+      if (!val) return;
+      const match = Object.keys(commands).find(c => c.startsWith(val));
+      if (match) terminalInput.value = match;
+    }
+  });
   document.getElementById("terminal-form").addEventListener("submit",event=>{
     event.preventDefault();
-    const command=terminalInput.value.trim().toLowerCase();
+    const raw=terminalInput.value.trim();
+    const command=raw.toLowerCase();
     if(!command)return;
-    addLine("visitor@drjhn291 ~ $ "+command,"terminal-command");
+    cmdHistory.push(raw);
+    historyIndex = -1;
+    addLine("visitor@drjhn291 ~ $ "+raw,"terminal-command");
     terminalInput.value="";
     if(command==="clear"){output.replaceChildren();return;}
+    if(command.startsWith("open ")){
+      const repo=command.slice(5).trim();
+      if(REPOS.includes(repo)){
+        addLine(`Opening github.com/drjhn291/${repo}...`);
+        window.open(`https://github.com/drjhn291/${repo}`,"_blank","noopener,noreferrer");
+      } else {
+        addLine(`Unknown repo '${repo}'. Try: ${REPOS.join(", ")}`);
+      }
+      return;
+    }
     if(commands[command]!==undefined)addLine(commands[command]);
     else addLine("Command not found. Type 'help' to see available commands.");
-    if(command==="github")window.open("https://github.com/drjhn291","_blank","noopener");
+    if(command==="github")window.open("https://github.com/drjhn291","_blank","noopener,noreferrer");
     if(command==="projects")showView("projects");
     if(command==="skills")showView("skills");
     if(command==="lab")showView("lab");
     if(command==="about")showView("about");
     if(command==="contact")showView("contact");
     if(command==="support")showView("support");
+    if(command==="stats")showView("stats");
+    if(command==="privacy"||command==="legal")showView("privacy");
   });
   function renderPalette(){
     const query=paletteInput.value.trim().toLowerCase();
@@ -353,4 +403,26 @@ async function loadGitHubDashboard() {
     if(event.key==="Enter"&&filteredItems[paletteIndex]){closeOverlays();filteredItems[paletteIndex].action();}
   });
   renderPalette();
+})();
+
+// Scroll progress bar and desktop card spotlight.
+(() => {
+  const bar = document.getElementById("scroll-progress");
+  if (bar) {
+    const updateBar = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = max > 0 ? `${Math.min(100, (window.scrollY / max) * 100)}%` : "0%";
+    };
+    window.addEventListener("scroll", updateBar, { passive: true });
+    updateBar();
+  }
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".project-card, .snapshot-card").forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+      }, { passive: true });
+    });
+  }
 })();
